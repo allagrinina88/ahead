@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Бенчмарк — Ahead</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Ahead — бенчмарк виміру «Майбутнє»: критерії, 5 фінансових еталонів (Wealthfront, Wise, Monzo, Quicken Simplifi, Revolut), оцінки й механізми для MVP.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f6f7;
+      --link: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --fg: #e6e8eb;
+        --muted: #a1a8b0;
+        --border: #3a3f45;
+        --surface: #1c1e21;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; overflow-wrap: anywhere; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 8px 0 16px; }
+    h2 { font-size: 1.375rem; line-height: 1.3; margin: 40px 0 8px; }
+    h3 { font-size: 1.125rem; line-height: 1.35; margin: 28px 0 8px; }
+    h4 { font-size: 1rem; margin: 20px 0 8px; }
+    p, li { max-width: 72ch; }
+    ul, ol { padding-left: 1.25rem; }
+    a { color: var(--link); }
+    a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    code {
+      font: .875em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+    }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+    pre code { border: 0; padding: 0; background: none; }
+    blockquote { margin: 16px 0; padding: 4px 16px; border-left: 4px solid var(--border); color: var(--muted); }
+    .source { font-size: .875rem; color: var(--muted); margin: 0 0 8px; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+    table { border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 10rem; max-width: 26rem; overflow-wrap: break-word; }
+    th { background: var(--surface); }
+    tr > :first-child { border-left: 0; }
+    tr > :last-child { border-right: 0; }
+    thead tr:first-child > * { border-top: 0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="source">Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/notes/05-benchmark.md">05-benchmark.md на GitHub</a> · HTML-версія для сайту</p>
+<h1>Бенчмарк одного виміру UX: «Майбутнє» — Ahead</h1>
+<p><strong>Дата перевірки:</strong> 2026-12-09 (усі сторінки, Mobbin і скріни — цього дня).
+<strong>Вхід:</strong> <a href="./04-matrix.html">04-matrix.md</a>.
+<strong>Склад:</strong> лише фінансові продукти. Revolut, Monzo і Wise додано на прохання користувачки. Monzo вже був у матриці 04, але там ми дивились на перший екран і «left to spend», а тут — на конкретну функцію прогнозу (Trends → Target). Origin з 04 подано окремо, для орієнтиру.
+<strong>Метод:</strong> публічні сторінки, help-центри й блоги, Mobbin (iOS), скріни через Playwright у <a href="../screens/"><code>../screens/</code></a>. У кабінети за логіном не заходили й не реєструвались. Калькулятор Wise на сайті публічний, у нього ввели суму £1,000 без акаунта.</p>
+<p><strong>Позначки:</strong> <code>[скрін]</code> — файл у <code>research/screens/</code>; <code>[Mobbin]</code> — конкретний екран у Mobbin; <code>[сторінка]</code> / <code>[help]</code> / <code>[блог]</code> — URL конкретної сторінки.</p>
+<hr>
+<h2>0. Вимір</h2>
+<p><strong>«Майбутнє»:</strong> людина з першого екрана не бачить, що буде з її грошима через 3–24 місяці. Щоб це дізнатися, їй треба знайти прогноз на другому рівні, а там вона не бачить, наскільки він надійний і з чого його пораховано.</p>
+<p><strong>Звідки це видно в 04-matrix.md:</strong></p>
+<ul>
+<li>Рядок матриці <strong>«3. Майбутнє: чи видно його одразу»</strong>: Monzo і monobank — <strong>«Ні»</strong>, PocketSmith, Cleo, Origin — <strong>«Частково»</strong>. У PocketSmith прогноз живе в Calendar, у Cleo горизонт до кінця місяця (Budget), в Origin прогноз лежить в Advice → «Plan with AI».</li>
+<li><strong>Патерн ринку 1:</strong> «Перший екран дивиться в минуле, а майбутнє сховане на другому рівні» (4 з 5).</li>
+<li><strong>Відкрите питання 3:</strong> «Як подавати невизначеність прогнозу?» Конкуренти дають або одне точне число (PocketSmith), або вердикт без застережень (Cleo).</li>
+</ul>
+<p><strong>Перевірка попередньої оцінки:</strong> вона <strong>підтверджується</strong> з одним уточненням. Вісь «Майбутнє» найслабша не лише тому, що жоден із п&#39;яти не ставить прогноз на home у застосунку. Навіть там, де прогноз є, у матриці немає жодного прикладу, який показує на одному екрані водночас горизонт, невизначеність і джерела. Тому бенчмарк оцінює не лише те, чи видно майбутнє, а й те, чи йому можна довіряти. Інші осі матриці слабші не в усіх: «Мова» закрита monobank, а «Як задача завершується» частково закриває Origin.</p>
+<hr>
+<h2>1. Критерії оцінки (шкала 1–5)</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 1 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Критерій</th>
+<th>Що перевіряємо (видно на скріні чи сторінці)</th>
+<th>1</th>
+<th>3</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>К1</td>
+<td><strong>Майбутнє на першому екрані</strong></td>
+<td>Чи є прогноз на екрані, який людина бачить першим, без кліків і без введення даних</td>
+<td>Прогнозу немає, або він за 2+ переходами чи після форми</td>
+<td>Прогноз є після одного кроку (ввести суму, вибрати таб)</td>
+<td>Прогноз є на першому екрані, 0 кліків</td>
+</tr>
+<tr>
+<td>К2</td>
+<td><strong>Одна головна відповідь</strong></td>
+<td>Чи є одне найбільше число або речення про майбутнє, яке відповідає на питання людини</td>
+<td>Лише таблиця чи графік без висновку</td>
+<td>Є число, але воно конкурує з іншими або описує теперішнє, а не майбутнє</td>
+<td>Одне виділене число чи речення про майбутнє</td>
+</tr>
+<tr>
+<td>К3</td>
+<td><strong>Горизонт і дата</strong></td>
+<td>Чи видно, на який момент прогноз: дата, час, «через N днів»</td>
+<td>Незрозуміло, до коли прогноз</td>
+<td>Горизонт названо загально («this month»)</td>
+<td>Конкретна дата, вік або «N days to go»</td>
+</tr>
+<tr>
+<td>К4</td>
+<td><strong>Видно невизначеність</strong></td>
+<td>Діапазон, імовірність, гарантія, візуальна різниця між фактом і прогнозом</td>
+<td>Одне точне число без застережень</td>
+<td>Застереження текстом або візуальна різниця «факт / прогноз»</td>
+<td>Діапазон, імовірність чи явний рівень певності прямо поруч із головним числом</td>
+</tr>
+<tr>
+<td>К5</td>
+<td><strong>Видно, з чого зроблено прогноз</strong></td>
+<td>Причина, припущення, джерела, свіжість даних, у кроці від прогнозу</td>
+<td>Нічого</td>
+<td>Пояснення є, але в окремому help, FAQ чи блозі</td>
+<td>Складники чи припущення поруч із прогнозом або в один тап</td>
+</tr>
+<tr>
+<td>К6</td>
+<td><strong>«Зараз → потім» в одному погляді</strong></td>
+<td>Факт і прогноз на одній осі</td>
+<td>Лише майбутнє або лише минуле</td>
+<td>Поруч, але різними блоками</td>
+<td>Одна вісь з позначкою «сьогодні»</td>
+</tr>
+<tr>
+<td>К7</td>
+<td><strong>«А що якщо» з прогнозу</strong></td>
+<td>Чи можна змінити вхід просто з екрана прогнозу й одразу побачити новий результат</td>
+<td>Неможливо</td>
+<td>Можна, але в іншому розділі або через налаштування</td>
+<td>Слайдер чи поле прямо на екрані результату, перерахунок одразу</td>
+</tr>
+<tr>
+<td>К8</td>
+<td><strong>Зрозуміло нефахівцю, спокійно</strong></td>
+<td>Мова без жаргону, пояснення термінів, тон</td>
+<td>Жаргон, осуд або тривожність</td>
+<td>Зрозуміло, але є терміни без пояснення або надмірні емоції</td>
+<td>Звичайні речення, пояснення в один тап, нейтральний тон</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2>2. Еталони виміру (лише фінансові)</h2>
+<p>Кожен показує майбутнє через <strong>інший механізм</strong>.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 2 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Ніша, ринок</th>
+<th>Чому еталон саме в «Майбутньому»</th>
+<th>Механізм</th>
+<th>Які екрани дивимось</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Wealthfront</strong> (Path)</td>
+<td>Інвестиції й фінпланування, US</td>
+<td>Прогноз net worth стоїть <strong>на home</strong>: «$8,000 projected net worth in 10 years» з графіком від «Today»</td>
+<td><strong>Прогнозне число на home + слайдер «а що якщо» + рядок «My assumptions»</strong></td>
+<td>Home <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a>; Path «$430M at 92» <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a>; слайдер і припущення <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a> · <a href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a>; help про точність <a href="../screens/wealthfront-help-projections-accuracy-390.png">скрін</a></td>
+</tr>
+<tr>
+<td><strong>Quicken Simplifi</strong> (Projected Cash Flow; у Mobbin застосунок називається «Quicken»)</td>
+<td>Бюджет і cash flow, US</td>
+<td>Прогноз <strong>залишку на рахунку на конкретну дату</strong>. Кожен майбутній платіж показано разом із балансом після нього. Горизонт до року</td>
+<td><strong>«Today&#39;s balance → Projected on &lt;дата&gt;» + список платежів з поточним прогнозним балансом</strong></td>
+<td>Projected Cash Flow <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a>; home з «Projected» <a href="https://mobbin.com/screens/8ca09063-0f85-4691-8b21-7a34ef887907">Mobbin</a>; feature-сторінка з графіком «Today» <a href="../screens/simplifi-projected-cashflow-feature-390.png">скрін</a> · <a href="../screens/simplifi-projected-cashflow-year-390.png">скрін</a>; help <a href="https://support.simplifi.quicken.com/en/articles/5274786-using-projected-cash-flow-on-the-mobile-app">help</a></td>
+</tr>
+<tr>
+<td><strong>Wise</strong></td>
+<td>Перекази й мультивалютний рахунок, UK / глобально</td>
+<td>Майбутнє одного переказу: <strong>скільки отримає людина, коли дійде і наскільки це певно</strong> («Guaranteed for 12h», «Should arrive Today - by Tuesday»)</td>
+<td><strong>Явний рівень певності: гарантія курсу + вікно доставки</strong></td>
+<td>Калькулятор на сайті <a href="../screens/wise-send-money-calculator-390.png">скрін</a> · <a href="https://wise.com/gb/send-money/">сторінка</a>; переказ у застосунку <a href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a> · <a href="https://mobbin.com/screens/76159abd-f17c-47b8-b93e-f7c6375aa9cc">Mobbin</a>; help про оцінку часу <a href="../screens/wise-help-transfer-estimate-390.png">скрін</a> · <a href="https://wise.com/help/articles/2977951/why-is-my-transfer-taking-longer-than-the-estimate">help</a></td>
+</tr>
+<tr>
+<td><strong>Monzo</strong> (Trends → Target)</td>
+<td>Банк, UK</td>
+<td>Прогнозна лінія витрат до кінця періоду на одному графіку з фактом і позначкою «Updated just now»</td>
+<td><strong>Лінія «факт → прогноз» до кінця періоду + темп «£ per day»</strong></td>
+<td>Trends → Target <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a>; home <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a>; заплановані платежі <a href="https://mobbin.com/screens/b46e0b3e-06a2-45df-9b84-efe04471c0ee">Mobbin</a>; help і блог <a href="../screens/monzo-help-trends-390.png">скрін</a> · <a href="../screens/monzo-blog-balance-in-trends-390.png">скрін</a></td>
+</tr>
+<tr>
+<td><strong>Revolut</strong> (Analytics, Budget)</td>
+<td>Банк / необанк, UK і ЄС</td>
+<td>Прогнозу на home немає. Є статус бюджету «On track» і, за блогом, оцінка витрат до кінця місяця</td>
+<td><strong>Статус «On track» замість числа прогнозу</strong></td>
+<td>Analytics з Budget «On track» <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a>; Spent за місяці <a href="https://mobbin.com/screens/69913e7a-7c90-4051-9fe1-84f2f55920d9">Mobbin</a>; help <a href="../screens/revolut-help-analytics-dashboard-390.png">скрін</a> · <a href="https://help.revolut.com/help/accounts/budget-and-analytics/what-is-the-analytics-dashboard/">help</a>; блог 2019 <a href="../screens/revolut-blog-estimated-spending-390.png">скрін</a> · <a href="https://www.revolut.com/blog/post/introducing-new-and-improved-analytics/">блог</a></td>
+</tr>
+</tbody></table>
+</div>
+<h3>Кого відкинули і чому</h3>
+<ul>
+<li><strong>MoneyHelper Pension calculator</strong> (з першої версії цього бенчмарку) — прибрали, щоб уміститися в 5 після додавання Revolut, Monzo і Wise. Його найсильніший бік (таблиця припущень з конкретними ставками) частково закриває рядок «My assumptions» у Wealthfront, а результат MoneyHelper видно лише після 4 кроків форми.</li>
+<li><strong>Monarch</strong> — у Mobbin знайшлися лише «Cash flow trends» за минулі місяці, Recurring і Budget <a href="https://mobbin.com/screens/6d5aa53f-23bc-4841-b084-7263e493bca4">Mobbin</a> · <a href="https://mobbin.com/screens/c768c818-330e-4598-bd2e-fe2af92f48e4">Mobbin</a>. Екрана прогнозу не видно, тому <strong>доступ обмежений</strong>.</li>
+<li><strong>Copilot Money</strong> — у Mobbin екрани показують витрати за минулі місяці проти бюджету <a href="https://mobbin.com/screens/c234ccb2-d1cb-4582-9df5-87c3a4a3d697">Mobbin</a> і cash flow за поточний місяць <a href="https://mobbin.com/screens/dc5fc728-301c-4996-9b75-a2de740cc61b">Mobbin</a>. Прогнозу не видно.</li>
+<li><strong>ProjectionLab</strong> — сайт обіцяє Monte Carlo і «spectrum of possible outcomes» <a href="https://projectionlab.com/">сторінка</a>, але всі кнопки ведуть на реєстрацію (app.projectionlab.com/get-started), публічного демо немає. <strong>Доступ обмежений.</strong></li>
+<li><strong>Boldin</strong> — «Chance of Retirement Success» через Monte Carlo <a href="https://www.boldin.com/retirement/understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matters-and-whats-new/">блог</a>, але екрани за логіном, а в Mobbin ми його не шукали, бо ліміт викликів пішов на Revolut, Monzo і Wise. <strong>Не перевірено.</strong></li>
+<li><strong>Snoop (Future You)</strong> — не перевіряли з тієї самої причини (ліміт Mobbin). <strong>Не перевірено.</strong></li>
+</ul>
+<h3>Що видно на екранах (факти для оцінок)</h3>
+<ul>
+<li><strong>Wealthfront.</strong> На home: «$8,046» і під ним «$8,000 projected net worth in 10 years», графік із підписами «Today · 2031 · 2036» <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a>. У Path: «$430M at 92 · Projected net worth», вісь «Today · Age 59 · Age 92», картки «Expecting a windfall of $10M in 2027», «Retire at age 92 — Hooray! You&#39;ll have $430M — more than enough» з міткою «COMFORTABLE», кнопка «Add a goal or windfall» <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a>. На екрані налаштування: «On track to retire comfortably at 92», слайдер «My planned savings $4,950/mo» з кнопкою скасування, «Total future spending $6,756/mo», рядок «My assumptions: Social security, inflation, account returns, retirement income…» <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a>, посилання «Path FAQ» і «Methodology» <a href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a>. Help: «Projections refer to median expected outcomes. Some projections are less certain than others…», «For more details on our methodology, please log into your account and review the Path disclosures» (оновл. 10.09.2021) <a href="../screens/wealthfront-help-projections-accuracy-390.png">скрін</a> · <a href="https://support.wealthfront.com/hc/en-us/articles/209352866-How-accurate-are-Wealthfront-s-projections">help</a>.</li>
+<li><strong>Quicken Simplifi.</strong> Projected Cash Flow: селектор «Next 2 months», рахунок «Cash», «Today&#39;s balance $4,091.00», «Projected on Feb 03 $18,851.00», період «Dec 03, 2024 – Feb 03, 2025». Нижче список Reminders, де біля кожного стоїть «Amount &amp; projected balance», наприклад «Walmart On Jan 3 · $120.00 · $3,971.00» <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a>. Home: картка «This month · +$1,000 Spent so far · +$7,750 Projected · $500 Target» <a href="https://mobbin.com/screens/8ca09063-0f85-4691-8b21-7a34ef887907">Mobbin</a>. Feature-сторінка: «you&#39;ll see low balances coming weeks before they hit», мокап графіка з вертикаллю «Today» (зліва суцільна лінія, справа пунктир) і подіями «Paycheck +$4,099.00», «Rent $1,764.59» <a href="../screens/simplifi-projected-cashflow-feature-390.png">скрін</a>; «Check your balance up to a year in advance» <a href="../screens/simplifi-projected-cashflow-year-390.png">скрін</a> · <a href="https://www.quicken.com/features/projected-cashflow">сторінка</a>. Help: прогноз стартує з поточного балансу і враховує Recurring Bill, Subscription та Income Reminders, future-dated transactions і expected refunds; Planned Spend і Savings Goals не враховує <a href="https://support.simplifi.quicken.com/en/articles/5274786-using-projected-cash-flow-on-the-mobile-app">help</a>.</li>
+<li><strong>Wise.</strong> Калькулятор на сайті (сума £1,000): «Guaranteed for 12h · 1 GBP = 1.1984 EUR», «Recipient gets 1,193.82 EUR», «Arrives Today - in seconds», «Total fees 3.81 GBP» <a href="../screens/wise-send-money-calculator-390.png">скрін</a>. Із сумою за замовчуванням £25,000 сторінка показала «Guaranteed for 24h» <a href="https://wise.com/gb/send-money/">сторінка</a>, тобто строк гарантії залежить від параметрів переказу (як саме — <strong>не підтверджено</strong>). У застосунку: «Should arrive Today - by Tuesday», кнопка «Schedule» <a href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a>; замок «Rate is guaranteed» <a href="https://mobbin.com/screens/76159abd-f17c-47b8-b93e-f7c6375aa9cc">Mobbin</a>. Help: «We give you an estimated delivery time when you set up your transfer», для способів оплати Card «Usually instant», Bank transfers «1-4 working days», Swift «1-6 working days», «Our estimates only count working days» <a href="../screens/wise-help-transfer-estimate-390.png">скрін</a> · <a href="https://wise.com/help/articles/2977951/why-is-my-transfer-taking-longer-than-the-estimate">help</a>.</li>
+<li><strong>Monzo.</strong> Trends → Target: «This month 30 Jun–30 Jul», «£681.37 Left to spend». На графіку факт показано точками до сьогодні, а далі пунктирна лінія до £0 на 30 Jul. Під графіком «Updated just now» і «85% left of £800 target · 28 days to go · £24 per day» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a>. Home — баланс і Activity, прогнозу немає (як у 04) <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a>. Payments → Scheduled: «Subscriptions &amp; Direct Debits», «Monthly on 20th», «View calendar» <a href="https://mobbin.com/screens/b46e0b3e-06a2-45df-9b84-efe04471c0ee">Mobbin</a>. Help: «an estimate… based on any upcoming payments» <a href="../screens/monzo-help-trends-390.png">скрін</a> · <a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">help</a>.</li>
+<li><strong>Revolut.</strong> Analytics відкривається з home іконкою у верхньому правому куті <a href="https://help.revolut.com/help/accounts/budget-and-analytics/what-is-the-analytics-dashboard/">help</a> · <a href="../screens/revolut-help-analytics-dashboard-390.png">скрін</a>. На екрані: «Spent $21 · Average $10.49 per week», «Net cashflow -$1.10 Negative», «Budget Personal $79 left to spend · On track · 79% remaining» <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a>. Екран Spent показує стовпчики за Jan–Jun, і майбутні місяці порожні <a href="https://mobbin.com/screens/69913e7a-7c90-4051-9fe1-84f2f55920d9">Mobbin</a>. Блог від 19.11.2019: «see how much you&#39;re predicted to spend by month&#39;s end, based on your day-to-day spending and scheduled payments… If it goes red, that&#39;s an indicator that you&#39;re heading towards exceeding your budget» <a href="../screens/revolut-blog-estimated-spending-390.png">скрін</a> · <a href="https://www.revolut.com/blog/post/introducing-new-and-improved-analytics/">блог</a>. Чи є ця оцінка в застосунку 2026 року, на переглянутих екранах не видно — <strong>не підтверджено</strong>.</li>
+</ul>
+<hr>
+<h2>3. Таблиця оцінок</h2>
+<p>Бали 1–5 за критеріями з розділу 1. Біля кожної оцінки стоїть джерело.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 3 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>К1 Перший екран</th>
+<th>К2 Одна відповідь</th>
+<th>К3 Горизонт і дата</th>
+<th>К4 Невизначеність</th>
+<th>К5 З чого прогноз</th>
+<th>К6 Зараз → потім</th>
+<th>К7 А що якщо</th>
+<th>К8 Зрозуміло</th>
+<th>Сума / 40</th>
+<th>Середнє</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Wealthfront</strong></td>
+<td>5 — «projected net worth in 10 years» на home <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a></td>
+<td>5 — «$430M at 92» <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a></td>
+<td>5 — «Today · Age 59 · Age 92» <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a></td>
+<td>2 — одна лінія; «median expected outcomes» лише в help <a href="../screens/wealthfront-help-projections-accuracy-390.png">скрін</a></td>
+<td>4 — «My assumptions…», «Methodology» в один тап <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a> · <a href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a></td>
+<td>5 — лінія від «Today» <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a></td>
+<td>5 — слайдер «My planned savings», «Add a goal or windfall» <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a></td>
+<td>4 — просто, але оцінні «Hooray!», «COMFORTABLE» <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a></td>
+<td><strong>35</strong></td>
+<td>4.4</td>
+</tr>
+<tr>
+<td><strong>Wise</strong></td>
+<td>4 — на першому кроці переказу і в калькуляторі на сайті <a href="../screens/wise-send-money-calculator-390.png">скрін</a></td>
+<td>5 — «Recipient gets 1,193.82» <a href="../screens/wise-send-money-calculator-390.png">скрін</a></td>
+<td>5 — «Today - by Tuesday», «Guaranteed for 12h» <a href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a> · <a href="../screens/wise-send-money-calculator-390.png">скрін</a></td>
+<td>5 — вікно «Today - by Tuesday» + «Rate is guaranteed» <a href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a> · <a href="https://mobbin.com/screens/76159abd-f17c-47b8-b93e-f7c6375aa9cc">Mobbin</a></td>
+<td>4 — курс і комісія на екрані, етапи в help <a href="../screens/wise-send-money-calculator-390.png">скрін</a> · <a href="../screens/wise-help-transfer-estimate-390.png">скрін</a></td>
+<td>2 — осі часу немає <a href="../screens/wise-send-money-calculator-390.png">скрін</a></td>
+<td>5 — змінити суму чи валюту і побачити перерахунок одразу <a href="../screens/wise-send-money-calculator-390.png">скрін</a></td>
+<td>5 — «Should arrive», «Rate is guaranteed» <a href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a></td>
+<td><strong>35</strong></td>
+<td>4.4</td>
+</tr>
+<tr>
+<td><strong>Monzo</strong></td>
+<td>3 — у табі Trends, home без прогнозу <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a> · <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a></td>
+<td>5 — «£681.37 Left to spend» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+<td>5 — «30 Jun–30 Jul», «28 days to go» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+<td>3 — факт точками, прогноз пунктиром; «an estimate» у help <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a> · <a href="../screens/monzo-help-trends-390.png">скрін</a></td>
+<td>3 — «Updated just now» на екрані, логіка в help <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a> · <a href="../screens/monzo-help-trends-390.png">скрін</a></td>
+<td>5 — один графік 30 Jun → 30 Jul <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+<td>3 — ціль змінюється через «More», слайдера немає <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+<td>5 — «85% left of £800 target · £24 per day» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+<td><strong>32</strong></td>
+<td>4.0</td>
+</tr>
+<tr>
+<td><strong>Quicken Simplifi</strong></td>
+<td>4 — «Projected» у картці home <a href="https://mobbin.com/screens/8ca09063-0f85-4691-8b21-7a34ef887907">Mobbin</a></td>
+<td>4 — «Projected on Feb 03 $18,851.00» поруч із «Today&#39;s balance» <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+<td>5 — «Next 2 months», дата <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+<td>1 — точні суми до центів, без застережень <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+<td>4 — кожен платіж з балансом після нього <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a> · <a href="https://support.simplifi.quicken.com/en/articles/5274786-using-projected-cash-flow-on-the-mobile-app">help</a></td>
+<td>5 — вертикаль «Today», суцільна лінія → пунктир (мокап) <a href="../screens/simplifi-projected-cashflow-feature-390.png">скрін</a></td>
+<td>3 — горизонт, рахунок і «+» нагадування, але без «а що якщо» <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+<td>4 — зрозуміло, але щільні суми <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+<td><strong>30</strong></td>
+<td>3.8</td>
+</tr>
+<tr>
+<td><strong>Revolut</strong></td>
+<td>3 — Analytics в один тап з home <a href="../screens/revolut-help-analytics-dashboard-390.png">скрін</a></td>
+<td>3 — «$79 left to spend» описує теперішнє <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a></td>
+<td>2 — лише «This month» <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a></td>
+<td>2 — статус «On track» без діапазону <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a></td>
+<td>2 — пояснення лише в блозі 2019 <a href="../screens/revolut-blog-estimated-spending-390.png">скрін</a></td>
+<td>2 — стовпчики лише за минуле <a href="https://mobbin.com/screens/69913e7a-7c90-4051-9fe1-84f2f55920d9">Mobbin</a></td>
+<td>2 — лише «Set up a budget» <a href="https://mobbin.com/screens/7fa467ac-84be-4b8e-8459-deaeb2cde26c">Mobbin</a></td>
+<td>4 — «On track», «Negative» <a href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a></td>
+<td><strong>20</strong></td>
+<td>2.5</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Що найсильніше в кожного:</strong></p>
+<ul>
+<li><strong>Wealthfront</strong> — прогнозне число <strong>на home</strong> («projected net worth in 10 years») і <strong>слайдер «а що якщо» з рядком «My assumptions»</strong> на тому самому екрані.</li>
+<li><strong>Wise</strong> — <strong>явний рівень певності</strong> біля головного числа: «Guaranteed for 12h», «Should arrive Today - by Tuesday». Тут видно, що гарантовано, а що лише оцінка. Але це майбутнє одного переказу на години чи дні, а не стан фінансів.</li>
+<li><strong>Monzo</strong> — <strong>факт і прогноз на одному графіку</strong> до кінця періоду, плюс свіжість («Updated just now») і темп («£24 per day»).</li>
+<li><strong>Quicken Simplifi</strong> — <strong>прогнозний залишок на конкретну дату</strong> і <strong>список майбутніх платежів, де біля кожного стоїть баланс після нього</strong>. Видно, з чого складається прогноз.</li>
+<li><strong>Revolut</strong> — найслабший у вимірі: замість прогнозу людина бачить статус «On track» і залишок бюджету. Майбутні місяці на графіку порожні.</li>
+</ul>
+<p><strong>Чесний висновок:</strong> фінансові еталони <strong>слабкі за К4 (невизначеність)</strong>. Жоден із прогнозів балансу чи net worth (Wealthfront, Simplifi, Monzo, Revolut) не показує діапазону чи ймовірності поруч із числом. Wealthfront лише в help пише, що це медіана, Simplifi дає суми до центу. Добре цю тему закриває тільки Wise, і то для переказу, а не для прогнозу. Тож коридор прогнозу в Ahead доведеться проєктувати без готового фінансового еталона. Друга слабина — <strong>К1</strong>: прогноз на home винесли лише Wealthfront (повністю) і Simplifi (карткою).</p>
+<h3>Для орієнтиру: найкращий з матриці 04 (Origin)</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 4 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>К1</th>
+<th>К2</th>
+<th>К3</th>
+<th>К4</th>
+<th>К5</th>
+<th>К6</th>
+<th>К7</th>
+<th>К8</th>
+<th>Сума</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Origin</strong> (з 04)</td>
+<td>2 — home = net worth за минуле, прогноз в Advice <a href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a> · <a href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin</a></td>
+<td>4 — «You can afford… but it will reduce your financial cushion» <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a></td>
+<td>2 — «next year», горизонт у роках не підтверджено <a href="https://useorigin.com/products/forecasting">сторінка</a></td>
+<td>3 — «% Success 84% → 75%» <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a></td>
+<td>3 — «not guarantees» лише у FAQ <a href="https://useorigin.com/products/forecasting">сторінка</a></td>
+<td>2 — таблиця Baseline → Changed, без осі; екран Forecasting у застосунку — доступ обмежений <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a></td>
+<td>5 — питання природною мовою + milestones <a href="../screens/origin-forecasting-milestones-390.png">скрін</a></td>
+<td>4 — зрозумілий текст <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a></td>
+<td><strong>25</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>Origin відстає від Wealthfront і Wise насамперед за К1 (перший екран), К3 (горизонт) і К6 (зараз → потім). Проте за К4 він кращий за всі прогнози балансу з цього бенчмарку («% Success»).</p>
+<hr>
+<h2>4. Висновки для MVP</h2>
+<h3>Три механізми, які варто перенести</h3>
+<p><strong>1. Прогнозне число з горизонтом на home і графік «факт → сьогодні → прогноз».</strong></p>
+<ul>
+<li><strong>Звідки:</strong> Wealthfront, home «$8,000 projected net worth in 10 years» з віссю «Today · 2031 · 2036» <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a>; Monzo, графік «30 Jun–30 Jul» з фактом до сьогодні, пунктиром далі й «Updated just now» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a>.</li>
+<li><strong>Як в Ahead:</strong> на home над рахунками стоїть один рядок з ключа перекладу (EN + UK) на кшталт «Projected balance on &lt;дата&gt;: …» і перемикач горизонту 3 / 6 / 12 / 24 міс. Під ним мобільний графік: 12 місяців з виписок суцільною лінією, маркер «сьогодні», прогноз пунктиром. Замість «Updated just now» пишемо дату останньої виписки, бо дані не live. Поруч дисклеймер «це не фінансова порада».</li>
+</ul>
+<p><strong>2. Список майбутніх платежів, де біля кожного стоїть прогнозний баланс після нього.</strong></p>
+<ul>
+<li><strong>Звідки:</strong> Quicken Simplifi, Projected Cash Flow: «Walmart On Jan 3 · $120.00 · $3,971.00» <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a>.</li>
+<li><strong>Як в Ahead:</strong> під графіком розгортається «З чого складається прогноз». Це регулярні платежі й доходи, які AI знайшов у виписках: назва, дата, сума в оригінальній валюті та в базовій (курс ECB / НБУ з датою), баланс після платежу. Кожен рядок можна виправити або вимкнути, бо бриф §8 дає людині право редагувати результати AI. Так прогноз стає перевірюваним без окремого help.</li>
+</ul>
+<p><strong>3. Слайдер «а що якщо» і рядок «Мої припущення» на екрані прогнозу.</strong></p>
+<ul>
+<li><strong>Звідки:</strong> Wealthfront, «My planned savings $4,950/mo» зі слайдером і кнопкою скасування, «My assumptions: Social security, inflation, account returns…», «Methodology» <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a> · <a href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a>.</li>
+<li><strong>Як в Ahead:</strong> на екрані прогнозу 2–3 слайдери (місячний дохід, нова регулярна витрата, «переїзд з місяця N») перемальовують графік одразу, а кнопка «Скинути» повертає базовий сценарій. Рядок «Мої припущення» відкриває перелік: податкова модель країни, інфляція, курс, джерело вартості життя, кожне з джерелом і датою. Даних, яких немає, не вигадуємо, а показуємо як «немає даних». Слайдери мають бути доступні з клавіатури, мати підписи для screen reader і тач-цілі ≥ 44 px.</li>
+</ul>
+<h3>Один механізм, що не спрацює</h3>
+<p><strong>Гарантія результату, як «Guaranteed for 12h» / «Rate is guaranteed» у Wise.</strong></p>
+<ul>
+<li><strong>Що це:</strong> Wise обіцяє точний результат на заданий час: курс зафіксовано, сума отримувача відома наперед <a href="../screens/wise-send-money-calculator-390.png">скрін</a> · <a href="https://mobbin.com/screens/76159abd-f17c-47b8-b93e-f7c6375aa9cc">Mobbin</a>.</li>
+<li><strong>Чому не для Ahead:</strong> Wise може гарантувати курс, бо сам проводить переказ і контролює ціну. Ahead нічого не проводить: реальні платежі поза MVP (бриф §5), дані приходять із виписок раз на період, а майбутні доходи, витрати й курси від нас не залежать. Будь-яке слово «гарантовано» поруч із прогнозом балансу було б неправдою і суперечило б позиціонуванню «інформаційний сервіс, не фінансова порада» (бриф §8) та правилу прозорості прогнозів (бриф §15). Переносимо лише сам принцип: явно розділяти «що відомо» (факт із виписок, курс на дату) і «що оцінка» (прогноз). Слово «гарантія» не переносимо.</li>
+</ul>
+<hr>
+<h2>Не підтверджено / доступ обмежений</h2>
+<ul>
+<li><strong>Wealthfront:</strong> методологію Path повністю описано лише в «Path disclosures» за логіном — <strong>доступ обмежений</strong>. Публічного опису Monte Carlo чи діапазонів не знайдено; help-стаття про точність оновлена 10.09.2021. Mobbin-екрани — US-версія.</li>
+<li><strong>Quicken Simplifi:</strong> живий графік Projected Cash Flow у застосунку бачили лише на мокапі feature-сторінки, у Mobbin є список і суми. Як прогноз поводиться з pending-транзакціями, залежить від налаштування Balance Type (за help). Ціни на сторінці при WebFetch і при Playwright розійшлися, тому в нотатці їх не наводимо — <strong>не підтверджено</strong>.</li>
+<li><strong>Wise:</strong> від чого залежить строк гарантії курсу (12h для £1,000 і 24h для £25,000 на сайті 2026-12-09), на сторінці не пояснено — <strong>не підтверджено</strong>. Частка переказів, що приходять вчасно, — <strong>не підтверджено</strong> (help каже лише «most transfers arrive on time»). Графік чи прогноз курсу і rate alerts не перевіряли.</li>
+<li><strong>Monzo:</strong> максимальний горизонт Target / Balance — <strong>не підтверджено</strong> (як і в 04). Get Paid Early не перевіряли.</li>
+<li><strong>Revolut:</strong> оцінку витрат до кінця місяця описано лише в блозі 2019 року. На екранах Mobbin її не видно, тому наявність у 2026 — <strong>не підтверджено</strong>. Стаття help про бюджет (<code>…/how-can-i-control-my-spending-with-the-budgeting-feature</code>) на сайті повертає 404. Прогнози накопичень у Savings / Vaults не перевіряли.</li>
+<li><strong>Monarch, ProjectionLab:</strong> екрани прогнозу <strong>доступ обмежений</strong>. <strong>Boldin, Snoop:</strong> <strong>не перевірено</strong>.</li>
+<li><strong>Origin:</strong> екран Forecasting у застосунку — <strong>доступ обмежений</strong> (як і в 04).</li>
+<li><strong>Відео</strong> з таймкодами не використовувались.</li>
+</ul>
+<h2>Нові скріни (<code>research/screens/</code>)</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 5 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Що на ньому</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../screens/wealthfront-help-projections-accuracy-390.png">wealthfront-help-projections-accuracy-390.png</a></td>
+<td>Help «How accurate are Wealthfront&#39;s projections?»</td>
+<td><a href="https://support.wealthfront.com/hc/en-us/articles/209352866-How-accurate-are-Wealthfront-s-projections">https://support.wealthfront.com/hc/en-us/articles/209352866-How-accurate-are-Wealthfront-s-projections</a></td>
+</tr>
+<tr>
+<td><a href="../screens/simplifi-projected-cashflow-feature-390.png">simplifi-projected-cashflow-feature-390.png</a></td>
+<td>Hero Projected Cash Flow з мокапом графіка «Today»</td>
+<td><a href="https://www.quicken.com/features/projected-cashflow">https://www.quicken.com/features/projected-cashflow</a></td>
+</tr>
+<tr>
+<td><a href="../screens/simplifi-projected-cashflow-year-390.png">simplifi-projected-cashflow-year-390.png</a></td>
+<td>«Check your balance up to a year in advance»</td>
+<td>те саме</td>
+</tr>
+<tr>
+<td><a href="../screens/wise-send-money-calculator-390.png">wise-send-money-calculator-390.png</a></td>
+<td>Калькулятор: «Guaranteed for 12h», «Arrives Today - in seconds» (сума £1,000)</td>
+<td><a href="https://wise.com/gb/send-money/">https://wise.com/gb/send-money/</a></td>
+</tr>
+<tr>
+<td><a href="../screens/wise-help-transfer-estimate-390.png">wise-help-transfer-estimate-390.png</a></td>
+<td>Help: строки за способом оплати, «working days»</td>
+<td><a href="https://wise.com/help/articles/2977951/why-is-my-transfer-taking-longer-than-the-estimate">https://wise.com/help/articles/2977951/why-is-my-transfer-taking-longer-than-the-estimate</a></td>
+</tr>
+<tr>
+<td><a href="../screens/revolut-help-analytics-dashboard-390.png">revolut-help-analytics-dashboard-390.png</a></td>
+<td>Help «What is the analytics dashboard?»</td>
+<td><a href="https://help.revolut.com/help/accounts/budget-and-analytics/what-is-the-analytics-dashboard/">https://help.revolut.com/help/accounts/budget-and-analytics/what-is-the-analytics-dashboard/</a></td>
+</tr>
+<tr>
+<td><a href="../screens/revolut-blog-estimated-spending-390.png">revolut-blog-estimated-spending-390.png</a></td>
+<td>Блог 2019: «View your estimated monthly spending»</td>
+<td><a href="https://www.revolut.com/blog/post/introducing-new-and-improved-analytics/">https://www.revolut.com/blog/post/introducing-new-and-improved-analytics/</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>Скріни Monzo, використані тут (<a href="../screens/monzo-help-trends-390.png">monzo-help-trends-390.png</a>, <a href="../screens/monzo-blog-balance-in-trends-390.png">monzo-blog-balance-in-trends-390.png</a>), зняли ще для кроку 04.</p>
+
+  </main>
+  <script src="../../_nav/nav.js" data-root="../../"></script>
+</body>
+</html>

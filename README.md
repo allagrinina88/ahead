@@ -54,3 +54,5 @@ PWA, mobile first, інтерфейс англійською та українс
 - [research/notes/03-competitors.html](./research/notes/03-competitors.html) — HTML-версія 03-competitors.md для сайту: https://allagrinina88.github.io/ahead/research/notes/03-competitors.html
 - [research/notes/04-matrix.md](./research/notes/04-matrix.md) — порівняльна матриця 5 конкурентів (перший екран, «чи можу дозволити», «майбутнє», завершення задачі, мова) + три спільні патерни ринку, три відмінності, три відкриті питання до PM
 - [research/notes/04-matrix.html](./research/notes/04-matrix.html) — HTML-версія 04-matrix.md для сайту: https://allagrinina88.github.io/ahead/research/notes/04-matrix.html
+- [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) — бенчмарк виміру «Майбутнє»: 8 критеріїв, 5 фінансових еталонів (Wealthfront, Wise, Monzo, Quicken Simplifi, Revolut) з оцінками, орієнтир Origin, три механізми для MVP і один, що не спрацює
+- [research/notes/05-benchmark.html](./research/notes/05-benchmark.html) — HTML-версія 05-benchmark.md для сайту: https://allagrinina88.github.io/ahead/research/notes/05-benchmark.html
