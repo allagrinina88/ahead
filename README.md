@@ -56,3 +56,5 @@ PWA, mobile first, інтерфейс англійською та українс
 - [research/notes/04-matrix.html](./research/notes/04-matrix.html) — HTML-версія 04-matrix.md для сайту: https://allagrinina88.github.io/ahead/research/notes/04-matrix.html
 - [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) — бенчмарк виміру «Майбутнє»: 8 критеріїв, 5 фінансових еталонів (Wealthfront, Wise, Monzo, Quicken Simplifi, Revolut) з оцінками, орієнтир Origin, три механізми для MVP і один, що не спрацює
 - [research/notes/05-benchmark.html](./research/notes/05-benchmark.html) — HTML-версія 05-benchmark.md для сайту: https://allagrinina88.github.io/ahead/research/notes/05-benchmark.html
+- [research/notes/06-patterns.md](./research/notes/06-patterns.md) — п'ять UX-патернів для ключової задачі (прогноз на home, чат з Generative UI, майстер життєвої події, слайдери «а що якщо», ручний конструктор бюджету) + рекомендація: найкращий, другий за умови, непідходящий
+- [research/notes/06-patterns.html](./research/notes/06-patterns.html) — HTML-версія 06-patterns.md для сайту: https://allagrinina88.github.io/ahead/research/notes/06-patterns.html

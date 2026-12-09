@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Патерни — Ahead</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Ahead — п’ять UX-патернів для ключової задачі (прогноз перед життєвим рішенням) і рекомендація для MVP.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f6f7;
+      --link: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --fg: #e6e8eb;
+        --muted: #a1a8b0;
+        --border: #3a3f45;
+        --surface: #1c1e21;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; overflow-wrap: anywhere; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 8px 0 16px; }
+    h2 { font-size: 1.375rem; line-height: 1.3; margin: 40px 0 8px; }
+    h3 { font-size: 1.125rem; line-height: 1.35; margin: 28px 0 8px; }
+    h4 { font-size: 1rem; margin: 20px 0 8px; }
+    p, li { max-width: 72ch; }
+    ul, ol { padding-left: 1.25rem; }
+    a { color: var(--link); }
+    a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    code {
+      font: .875em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+    }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+    pre code { border: 0; padding: 0; background: none; }
+    blockquote { margin: 16px 0; padding: 4px 16px; border-left: 4px solid var(--border); color: var(--muted); }
+    .source { font-size: .875rem; color: var(--muted); margin: 0 0 8px; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+    table { border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 10rem; max-width: 26rem; overflow-wrap: break-word; }
+    th { background: var(--surface); }
+    tr > :first-child { border-left: 0; }
+    tr > :last-child { border-right: 0; }
+    thead tr:first-child > * { border-top: 0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="source">Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/notes/06-patterns.md">06-patterns.md на GitHub</a> · HTML-версія для сайту</p>
+<h1>UX-патерни для ключової задачі — Ahead</h1>
+<p><strong>Дата перевірки:</strong> 2026-12-09 (сторінки, Mobbin і новий скрін — цього дня).
+<strong>Вхід:</strong> бриф <a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md</a>, матриця <a href="./04-matrix.html">04-matrix.md</a>, бенчмарк <a href="./05-benchmark.html">05-benchmark.md</a>. Нових конкурентів не шукали. Приклади взято з 04 і 05; один новий (MoneyHelper Baby costs calculator) перевірено сьогодні, для нього знято скрін.
+<strong>Метод:</strong> у кабінети за логіном не заходили. Позначки: <code>[скрін]</code> — файл у <code>research/screens/</code>, <code>[Mobbin]</code> — конкретний екран, <code>[сторінка]</code> / <code>[help]</code> — URL сторінки.</p>
+<hr>
+<h2>0. Ключова задача</h2>
+<blockquote>
+<p><strong>IT-спеціаліст або фрилансер, у якого рахунки у 2+ банках і дохід у кількох валютах, перед життєвим рішенням (переїзд в іншу країну, дитина, зміна чи втрата роботи) хоче на основі власних виписок побачити, що буде з його грошима через 3–24 місяці, і зрозуміти, чи може він собі це дозволити. При цьому він не хоче збирати таблиці вручну й хоче бачити, з яких припущень, джерел і дат зроблено прогноз.</strong></p>
+</blockquote>
+<p><strong>Звідки в брифі:</strong> хто — головна персона MVP (§3); момент — життєві сценарії (§4) і питання «Що буде з моїми фінансами, якщо я зміню роботу, переїду…» та «Чи можу я собі це дозволити?» (§2); горизонт 3 / 6 / 12 / 24 міс. (§4); «на основі виписок» — Digital Twin з виписок за 12 міс. (§1, §5); «без таблиць вручну» — AI-аналіз і категоризація (§4); «з чого зроблено» — прозорість прогнозів і дисклеймер (§8, §15).</p>
+<p><strong>Що уточнили в чорновику:</strong> додали, хто саме (персона §3), бо від цього залежить мультивалютність і порівняння країн. Залишили обидві умови успіху: «без ручних таблиць» і «видно, з чого прогноз».</p>
+<hr>
+<h2>1. П&#39;ять патернів</h2>
+<p>Патерни відрізняються моделлю взаємодії: хто починає, яка головна поверхня, як людина ставить питання й отримує відповідь.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 1 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Патерн</th>
+<th>Хто починає</th>
+<th>Головна поверхня</th>
+<th>Як ставиться питання</th>
+<th>Де вже є</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Прогноз на home з таймлайном майбутніх платежів</td>
+<td>Система (показує сама)</td>
+<td>Home / екран прогнозу</td>
+<td>Питання не ставиться, людина дивиться</td>
+<td>Wealthfront, Quicken Simplifi, Monzo Trends</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Розмова з AI, відповідь як інтерактивна картка (Generative UI)</td>
+<td>Людина</td>
+<td>Чат</td>
+<td>Вільний текст</td>
+<td>Origin Forecasting, Cleo «Can you afford that thing?»</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Покроковий майстер за шаблоном життєвої події</td>
+<td>Людина обирає подію, далі веде система</td>
+<td>Форма з кроками</td>
+<td>Відповіді на запитання форми</td>
+<td>MoneyHelper Baby costs calculator, Origin milestones</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Слайдери «а що якщо» прямо на графіку прогнозу</td>
+<td>Людина</td>
+<td>Графік прогнозу</td>
+<td>Тягне повзунок або змінює поле</td>
+<td>Wealthfront Path, калькулятор Wise</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ручний конструктор бюджету й подій</td>
+<td>Людина будує модель сама</td>
+<td>Календар / таблиця бюджетів</td>
+<td>Вносить кожен платіж і подію</td>
+<td>PocketSmith Calendar + Scenarios</td>
+</tr>
+</tbody></table>
+</div>
+<h3>1. Прогноз на home з таймлайном майбутніх платежів</h3>
+<p><strong>Суть:</strong> людина нічого не питає, а прогноз балансу на обраний горизонт уже стоїть на першому екрані.</p>
+<p><strong>Як працює:</strong></p>
+<ol>
+<li>Після входу на home видно одне число прогнозу з датою («Projected on &lt;дата&gt;») і перемикач горизонту.</li>
+<li>Під ним графік: факт до «сьогодні» суцільною лінією, прогноз пунктиром.</li>
+<li>Нижче таймлайн майбутніх платежів і доходів, і біля кожного стоїть баланс після нього.</li>
+<li>Тап на рядок відкриває деталі, а рядок можна виправити.</li>
+</ol>
+<p><strong>Де застосовується:</strong></p>
+<ul>
+<li><strong>Wealthfront:</strong> home «$8,000 projected net worth in 10 years», вісь «Today · 2031 · 2036» <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a>.</li>
+<li><strong>Quicken Simplifi:</strong> Projected Cash Flow «Today&#39;s balance $4,091.00 → Projected on Feb 03 $18,851.00», список «Walmart On Jan 3 · $120.00 · $3,971.00» <a href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a>; мокап графіка з вертикаллю «Today» <a href="../screens/simplifi-projected-cashflow-feature-390.png">скрін</a>.</li>
+<li><strong>Monzo:</strong> Trends → Target, факт точками й пунктир до кінця періоду, «Updated just now», «28 days to go» <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a>.</li>
+</ul>
+<p><strong>Коли підходить:</strong> людина ще не має конкретного питання (щойно завантажила виписки або повернулася через місяць). Треба показати, що Ahead дивиться вперед, а не назад, і закрити нішу «перший екран — минуле» (04, патерн ринку 1; 05, механізми 1 і 2).</p>
+<p><strong>Коли ламається:</strong> на питанні про рішення. Прогноз на home показує «якщо нічого не міняти», а переїзд чи дитину тут не змоделювати, тож людині доведеться йти кудись ще. Друга проблема в тому, що одне точне число без діапазону виглядає як обіцянка (05, К4: Simplifi дає суми до центу).</p>
+<h3>2. Розмова з AI, відповідь як інтерактивна картка (Generative UI)</h3>
+<p><strong>Суть:</strong> людина питає своїми словами («Що буде, якщо я переїду до Іспанії в березні?»), а асистент відповідає не лише текстом, а й карткою з графіком, порівнянням «було / стало» і слайдерами.</p>
+<p><strong>Як працює:</strong></p>
+<ol>
+<li>Поле «Що буде, якщо…» і 2–3 підказки-чипи з типовими питаннями.</li>
+<li>Асистент уточнює лише те, чого немає у виписках (наприклад, очікувану зарплату в новій країні).</li>
+<li>Відповідь приходить як коротке речення-вердикт і картка: графік базового сценарію і нового, таблиця «було / стало», припущення, джерела, дата, дисклеймер.</li>
+<li>Кнопка «Зберегти як сценарій».</li>
+</ol>
+<p><strong>Де застосовується:</strong></p>
+<ul>
+<li><strong>Origin Forecasting:</strong> питання «Can I buy a house next year?», відповідь «You can afford… but it will reduce your financial cushion» і таблиця «Key forecast changes» Baseline → Changed (Net worth, % Success, Cash flow) <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>; поле питання в hero <a href="../screens/origin-forecasting-hero-390.png">скрін</a>. Сам екран у застосунку — <strong>доступ обмежений</strong>, вхід туди через Advice → «Plan with AI» <a href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin</a>.</li>
+<li><strong>Cleo:</strong> картка «Can you afford that thing?» у стрічці, після тапу чат питає суму <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a> · <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>; UK-лендінг з чат-home «Ask me anything…» <a href="../screens/cleo-uk-landing-390.png">скрін</a>.</li>
+</ul>
+<p><strong>Коли підходить:</strong> питання нестандартне або комбіноване (переїзд разом із дитиною, part-time плюс фриланс у двох валютах), тобто таке, під яке не напишеш шаблон наперед. Добре працює на мобільному: одне поле вводу й картки у стрічці.</p>
+<p><strong>Коли ламається:</strong></p>
+<ul>
+<li>«Порожнє поле»: людина не знає, що спитати. Cleo це обходить карткою-підказкою <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>.</li>
+<li>Відповідь лише текстом, без цифр і припущень, перетворюється на вердикт без доказів («You&#39;re good for $20.00» у Cleo, 04).</li>
+<li>Тон: у Cleo є Roast mode з осудом <a href="https://mobbin.com/screens/f3ed9a16-b926-45d9-b6fc-eecda7f863b5">Mobbin</a>, а бриф §7 вимагає спокійного тону.</li>
+<li>Якщо AI вигадує числа, яких немає в даних, це порушує правило §15.</li>
+</ul>
+<h3>3. Покроковий майстер за шаблоном життєвої події</h3>
+<p><strong>Суть:</strong> людина обирає подію зі списку («Дитина», «Переїзд», «Нова робота»), а система веде її екранами-кроками до результату.</p>
+<p><strong>Як працює:</strong></p>
+<ol>
+<li>Каталог подій.</li>
+<li>3–5 кроків форми, кожен з одним питанням.</li>
+<li>Індикатор кроків.</li>
+<li>Екран результату: чи покривають гроші витрати і скільки бракує.</li>
+</ol>
+<p><strong>Де застосовується:</strong></p>
+<ul>
+<li><strong>MoneyHelper Baby costs calculator</strong> (UK, держслужба): кроки «Baby Due Date · Essential Items · Non-Essential Items · Your Budget · Your Results», перший крок питає «When is your baby due?» зі списком від 1 до 36 місяців, є кнопка «Save and come back later» <a href="../screens/moneyhelper-baby-costs-wizard-step1-390.png">скрін</a> · <a href="https://baby-cost-calculator.moneyhelper.org.uk/en/1">сторінка</a>. Опис на сторінці: «the tool will show whether your savings are likely to cover your costs, or whether there&#39;s a gap» <a href="https://www.moneyhelper.org.uk/en/family-and-care/becoming-a-parent/baby-costs-calculator">сторінка</a>.</li>
+<li><strong>Origin:</strong> блок «Plan for life&#39;s moments» з milestones (зміна роботи, житло, шлюб, пенсія) <a href="../screens/origin-forecasting-milestones-390.png">скрін</a>.</li>
+<li><strong>Wealthfront:</strong> кнопка «Add a goal or windfall» на екрані Path <a href="https://mobbin.com/screens/37948ee2-09e6-4f1e-8ac9-a4ecf2966952">Mobbin</a>.</li>
+</ul>
+<p><strong>Коли підходить:</strong> подія типова, і в неї відома структура витрат (дитина: разові покупки, щомісячні витрати, догляд). Людині, яка вперше думає про таке рішення, майстер підказує, про що взагалі треба подумати.</p>
+<p><strong>Коли ламається:</strong></p>
+<ul>
+<li>На комбінаціях подій і на «персоналізованих сценаріях» (бриф §4): під кожну комбінацію шаблон не напишеш.</li>
+<li>Майстер MoneyHelper питає бюджет руками («Your Budget»), тобто не знає реальних доходів людини. Для Ahead це зайвий крок, бо дані вже є у виписках.</li>
+<li>Довга форма до першого результату: у 05 так відкинули Pension calculator MoneyHelper, бо результат там видно лише після 4 кроків.</li>
+</ul>
+<h3>4. Слайдери «а що якщо» прямо на графіку прогнозу</h3>
+<p><strong>Суть:</strong> людина не питає й не заповнює форму, а тягне повзунок (дохід, нова витрата, місяць переїзду), і графік перемальовується одразу.</p>
+<p><strong>Як працює:</strong></p>
+<ol>
+<li>Над або під графіком стоять 2–3 слайдери чи поля з поточними значеннями з моделі.</li>
+<li>Кожна зміна одразу дає нову лінію й нове головне число.</li>
+<li>«Скинути» повертає до базового сценарію.</li>
+<li>Рядок «Мої припущення» показує, на чому тримається розрахунок.</li>
+</ol>
+<p><strong>Де застосовується:</strong></p>
+<ul>
+<li><strong>Wealthfront Path:</strong> слайдер «My planned savings $4,950/mo» з кнопкою скасування, «On track to retire comfortably at 92», рядок «My assumptions: Social security, inflation, account returns…» <a href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a>, «Methodology» <a href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a>.</li>
+<li><strong>Wise:</strong> калькулятор переказу, де зміна суми одразу перераховує «Recipient gets 1,193.82 EUR» (сума £1,000, 2026-12-09) <a href="../screens/wise-send-money-calculator-390.png">скрін</a> · <a href="https://wise.com/gb/send-money/">сторінка</a>.</li>
+</ul>
+<p><strong>Коли підходить:</strong> людина вже бачить свій прогноз і хоче відчути чутливість: «а якщо дохід на 20% менший?», «а якщо переїзд не в березні, а в червні?». Пряма маніпуляція дає відповідь без жодного слова.</p>
+<p><strong>Коли ламається:</strong></p>
+<ul>
+<li>Без базового прогнозу й без рамки події слайдер нема до чого прикласти.</li>
+<li>Якісні рішення (країна, народження дитини) повзунком не задаються.</li>
+<li>На 375 px точне налаштування великих сум незручне.</li>
+<li>Слайдер легко зробити недоступним: потрібні клавіатура, підпис для screen reader і тач-ціль ≥ 44 px (бриф §11, §15; 05, механізм 3).</li>
+</ul>
+<h3>5. Ручний конструктор бюджету й подій</h3>
+<p><strong>Суть:</strong> людина сама будує модель: вносить бюджети, регулярні платежі й майбутні події в календар або таблицю, а «а що якщо» збирає як окремий набір бюджетів.</p>
+<p><strong>Як працює:</strong></p>
+<ol>
+<li>Створити бюджети й періоди (щодня, щотижня, щомісяця).</li>
+<li>Внести майбутні платежі в календар.</li>
+<li>Для «а що якщо» створити secondary scenario: «Hover over Manage… and select Add scenario», заповнити форму, «Save settings», прив&#39;язати до сценарію бюджети через «Which account&#39;s forecast is this budget for?» <a href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">help</a>.</li>
+<li>Вмикати й вимикати сценарій на Calendar і дивитися прогнозний баланс <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help</a>.</li>
+</ol>
+<p><strong>Де застосовується:</strong></p>
+<ul>
+<li><strong>PocketSmith:</strong> «Schedule your upcoming bills and budgets in your money management calendar», «Choose periods that are meaningful to each budget: daily coffee, weekly groceries, monthly rent» <a href="https://www.pocketsmith.com/features/budgets-and-planning/">сторінка</a> · <a href="../screens/pocketsmith-budgets-planning-feature-390.png">скрін</a>; мокап графіка прогнозу <a href="../screens/pocketsmith-forecast-graph-1440.png">скрін</a>. Сам екран сценаріїв — <strong>доступ обмежений</strong> (04).</li>
+</ul>
+<p><strong>Коли підходить:</strong> для людей, які хочуть повного контролю над кожним рядком і готові витратити на налаштування час (типовий користувач spreadsheet-бюджету). Також для речей, яких немає у виписках: запланована велика покупка з точною датою.</p>
+<p><strong>Коли ламається:</strong></p>
+<ul>
+<li>Модель застаріває, щойно людина перестає її оновлювати.</li>
+<li>Висока ціна входу: відгук «Very good tool but it takes a lot of time to get used to it» (Totankamoun, 22/05/2024) <a href="https://apps.apple.com/gb/app/pocketsmith-sidekick/id1159515083">App Store UK</a>.</li>
+<li>Мобільний застосунок PocketSmith хвалять менше за веб: «App lets down a good product» (Marklith, 23/01/2020), там само.</li>
+</ul>
+<h3>Кого не взяли до п&#39;ятірки і чому</h3>
+<ul>
+<li><strong>Порівняння 2–3 сценаріїв поруч (A/B/C).</strong> Це форма відповіді, а не окремий спосіб поставити питання. Люди потрапляють до неї з чату (Origin, Baseline → Changed <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>), з конструктора (PocketSmith, перемикач сценаріїв) або з порівняння міст (<a href="https://www.numbeo.com/cost-of-living/compare_cities.jsp?country1=United+Kingdom&city1=London&country2=Spain&city2=Madrid">Numbeo: London vs Madrid</a>, з 03). Для Ahead це обов&#39;язкове завершення флоу (04, патерн ринку 3), тому воно входить у рекомендацію як частина патерну 2.</li>
+<li><strong>Одне питання-калькулятор «Чи можу я дозволити X?».</strong> У Cleo воно відкриває чат <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>, тобто це вузький випадок патерну 2.</li>
+<li><strong>Проактивні сповіщення про ризики.</strong> Ініціює система, наприклад Simplifi: «you&#39;ll see low balances coming weeks before they hit» <a href="../screens/simplifi-projected-cashflow-feature-390.png">скрін</a>. Але ключова задача починається з рішення людини, а не з ризику. Сповіщення працюють на іншу функцію брифу, «Виявлення фінансових ризиків» (§4), і на retention, тож їх варто розглянути окремо.</li>
+</ul>
+<hr>
+<h2>2. Рекомендація</h2>
+<h3>Найкращий: №2. Розмова з AI, відповідь як інтерактивна картка (Generative UI)</h3>
+<p><strong>Причина 1. Це вже рішення брифу, а не лише гіпотеза.</strong> CLAUDE.md §7: «асистент відповідає не лише текстом, а й інтерактивними компонентами в чаті — графіки, порівняння сценаріїв, слайдери „а що якщо“». Патерн 2 — єдиний з п&#39;яти, у якому інші патерни можуть жити всередині відповіді: слайдери (№4) і порівняння A/B/C приходять як картка. Це той самий висновок, що й у 04, відмінність 2: «Generative UI може поєднати обидва підходи».</p>
+<p><strong>Причина 2. Питання персони — вільні й комбіновані.</strong> §2 формулює задачу як питання людини («Що буде з моїми фінансами, якщо я зміню роботу, переїду, куплю житло або створю сім&#39;ю?»). §4 перелічує 11 життєвих подій плюс «персоналізовані сценарії». Персона §3 має дохід у кількох валютах і думає про переїзд <strong>або</strong> дитину, тобто часто про обидва одразу. Шаблонний майстер (№3) на комбінаціях ламається, а розмова уточнює лише те, чого немає у виписках. Найближчий референс ринку, Origin, побудований саме так («Can I buy a house next year?» → Baseline → Changed) <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>.</p>
+<p><strong>Причина 3. Відповідь-картка закриває вимоги прозорості й метрики.</strong> §15 і §8 вимагають, щоб кожен прогноз показував припущення, джерела, дату й дисклеймер, а людина могла виправити результат AI. Картка має для цього фіксовані місця: «було / стало», блок «припущення · джерела · дата», «це не фінансова порада». Так закривається патерн ринку 3 з 04 (флоу закінчується лімітом, без порівняння й припущень) і слабина К4 / К5 з 05. Кнопка «Зберегти як сценарій» напряму рахує метрику «Сценарії на користувача» (§10) і дає природну точку ліміту freemium «3 сценарії» (§9).</p>
+<p><strong>Ризик, який треба закрити в дизайні:</strong> порожнє поле. Тому замість чистого чату треба дати чипи з подіями з §4 (як картка Cleo «Can you afford that thing?») і заборонити AI вигадувати числа: якщо даних немає, картка показує «немає даних» (§15).</p>
+<h3>Другий: №1. Прогноз на home з таймлайном — за умови, що в людини ще немає конкретного питання</h3>
+<p><strong>Умова:</strong> перший візит одразу після завантаження виписок (метрика Activation, §10: «завантажили виписку й побачили модель») і повторні візити без нового рішення (Retention D30, §10). У цей момент чату ще нема що відповідати, а людині треба побачити свій Digital Twin (§1) і базовий прогноз, від якого потім рахуються сценарії. Механізми готові з 05 (Wealthfront, Simplifi, Monzo). Якщо PM на питання 1 з 04 обере варіант B (звичний банківський home), патерн 1 стає карткою «Твій прогноз» на home, а не цілим екраном.</p>
+<h3>Не підходить: №5. Ручний конструктор бюджету й подій</h3>
+<ul>
+<li><strong>Суперечить самій задачі та суті продукту.</strong> Ключова задача — «не збираючи таблиць вручну». Бриф §1 і §4: AI сам аналізує виписки, категоризує, знаходить регулярні платежі й зобов&#39;язання. Конструктор перекладає цю роботу на людину. Навіть PocketSmith на своїй сторінці обіцяє «No complex spreadsheets» <a href="https://www.pocketsmith.com/features/budgets-and-planning/">сторінка</a>, але сценарій у нього все одно збирається з бюджетів руками <a href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">help</a>.</li>
+<li><strong>Не мобільний.</strong> §11 і §15 вимагають mobile first, а щільна таблиця бюджетів на 375 px — найгірший випадок. У PocketSmith мобільний застосунок слабший за веб (відгуки з 04).</li>
+<li><strong>Б&#39;є по Activation.</strong> §10 міряє, чи людина побачила модель після завантаження. Конструктор ставить між завантаженням і моделлю ручну роботу.</li>
+</ul>
+<p>Ручне редагування як таке лишається, але точково: виправити рядок, знайдений AI (бриф §8; 05, механізм 2), а не будувати модель з нуля.</p>
+<h3>Як №2 і №1 поєднуються в MVP</h3>
+<p>Home (№1) показує базовий прогноз на 3 / 6 / 12 / 24 міс. і таймлайн платежів, знайдених у виписках, з датою останньої виписки. Під прогнозом стоїть поле «Що буде, якщо…» і чипи подій (переїзд, дитина, зміна роботи), і вони відкривають розмову (№2). Відповідь — картка з тим самим графіком: базова лінія плюс лінія сценарію, 2–3 слайдери (№4) і, для переїзду, порівняння UK / Україна / Іспанія з net-доходом після податків і вартістю життя. Біля кожної цифри — джерело й дата (бриф §6), під карткою — припущення й дисклеймер. Збережений сценарій з&#39;являється на home як перемикач поверх базового прогнозу. Шаблони подій (№3) працюють не як окремий майстер, а як набір уточнювальних питань, які асистент ставить у чаті.</p>
+<hr>
+<h2>Не підтверджено / доступ обмежений</h2>
+<ul>
+<li><strong>Перевага чату над екранами для нашої персони</strong> — це гіпотеза на основі брифу й 04/05, а не даних. Інтерв&#39;ю чи юзабіліті-тестів ще не було, тож порівняння №1 vs №2 треба перевірити на прототипі.</li>
+<li><strong>Origin:</strong> екран Forecasting у застосунку — <strong>доступ обмежений</strong> (як у 04/05). Опис патерну спирається на мокапи публічної сторінки.</li>
+<li><strong>Cleo:</strong> чи є флоу «Can you afford that thing?» в UK-версії 2026 — <strong>не підтверджено</strong> (Mobbin показує US-версію).</li>
+<li><strong>MoneyHelper Baby costs calculator:</strong> переглянули лише перший крок. Як виглядає екран «Your Results», <strong>не перевірено</strong>: щоб дійти до нього, треба заповнити форму.</li>
+<li><strong>PocketSmith:</strong> UI сценаріїв у продукті — <strong>доступ обмежений</strong>. Кроки взято з help.</li>
+<li><strong>Wealthfront:</strong> методологія Path — лише за логіном (05).</li>
+<li>Нових цифр про ціни, податки чи курси нотатка не містить. Числа з екранів конкурентів наведено як цитати з датою перевірки.</li>
+</ul>
+<h2>Новий скрін (<code>research/screens/</code>)</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 2 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Що на ньому</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../screens/moneyhelper-baby-costs-wizard-step1-390.png">moneyhelper-baby-costs-wizard-step1-390.png</a></td>
+<td>Перший крок майстра «When is your baby due?» з індикатором 5 кроків</td>
+<td><a href="https://baby-cost-calculator.moneyhelper.org.uk/en/1">https://baby-cost-calculator.moneyhelper.org.uk/en/1</a></td>
+</tr>
+</tbody></table>
+</div>
+
+  </main>
+  <script src="../../_nav/nav.js" data-root="../../"></script>
+</body>
+</html>
