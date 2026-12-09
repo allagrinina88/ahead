@@ -1,0 +1,109 @@
+/* Навігатор репо — службовий інструмент, не частина продукту. */
+.repo-nav-root {
+  --rn-bg: #f6f6f7;
+  --rn-fg: #1f2328;
+  --rn-muted: #59636e;
+  --rn-border: #d1d9e0;
+  --rn-hover: #e8eaed;
+  --rn-current-bg: #dde1e6;
+  --rn-focus: #0b57d0;
+  --rn-width: 260px;
+}
+@media (prefers-color-scheme: dark) {
+  .repo-nav-root {
+    --rn-bg: #1c1e21;
+    --rn-fg: #e6e8eb;
+    --rn-muted: #a1a8b0;
+    --rn-border: #3a3f45;
+    --rn-hover: #2a2e33;
+    --rn-current-bg: #363b42;
+    --rn-focus: #8ab4f8;
+  }
+}
+
+.repo-nav,
+.repo-nav-toggle {
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--rn-fg);
+  box-sizing: border-box;
+}
+.repo-nav *, .repo-nav *::before, .repo-nav *::after { box-sizing: border-box; }
+
+.repo-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rn-width);
+  max-width: 85vw;
+  overflow-y: auto;
+  background: var(--rn-bg);
+  border-right: 1px solid var(--rn-border);
+  padding: 16px 12px 24px;
+  z-index: 1000;
+}
+.repo-nav__title {
+  margin: 0 0 12px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--rn-muted);
+}
+.repo-nav__branch {
+  margin: 16px 0 4px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rn-muted);
+}
+.repo-nav ul { list-style: none; margin: 0; padding: 0; }
+.repo-nav ul ul { padding-left: 14px; border-left: 1px solid var(--rn-border); margin-left: 12px; }
+.repo-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--rn-fg);
+  text-decoration: none;
+}
+.repo-nav a:hover { background: var(--rn-hover); }
+.repo-nav a[aria-current="page"] {
+  background: var(--rn-current-bg);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--rn-fg);
+}
+.repo-nav a:focus-visible,
+.repo-nav-toggle:focus-visible {
+  outline: 2px solid var(--rn-focus);
+  outline-offset: 2px;
+}
+
+.repo-nav-toggle {
+  display: none;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1001;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rn-border);
+  border-radius: 8px;
+  background: var(--rn-bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Широкі екрани: меню завжди видно, контент зсунутий праворуч. */
+@media (min-width: 900px) {
+  body.has-repo-nav { margin-left: var(--rn-width); }
+}
+
+/* Вузькі екрани: меню згорнуте, відкривається кнопкою. */
+@media (max-width: 899.98px) {
+  .repo-nav-toggle { display: inline-flex; align-items: center; }
+  body.has-repo-nav { padding-top: 60px; }
+  .repo-nav { display: none; padding-top: 64px; box-shadow: 0 0 24px rgba(0,0,0,.25); }
+  .repo-nav.is-open { display: block; }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahead — репо проєкту</title>
+  <meta name="description" content="Ahead — AI-powered Financial Decision Intelligence Platform. Стартова сторінка репо проєкту.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f6f7;
+      --link: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --fg: #e6e8eb;
+        --muted: #a1a8b0;
+        --border: #3a3f45;
+        --surface: #1c1e21;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 4px; }
+    .slogan { font-size: 1.25rem; color: var(--muted); margin: 0 0 8px; }
+    .positioning {
+      display: inline-block; margin: 0 0 24px; padding: 4px 10px;
+      border: 1px solid var(--border); border-radius: 999px; font-size: .875rem;
+    }
+    h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+    p, li { max-width: 68ch; }
+    ul, ol { padding-left: 1.25rem; }
+    .callout {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 16px;
+    }
+    a { color: var(--link); }
+    footer { margin-top: 48px; color: var(--muted); font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ahead</h1>
+    <p class="slogan">See what's ahead</p>
+    <p class="positioning">AI-powered Financial Decision Intelligence Platform</p>
+
+    <h2>Суть</h2>
+    <p>Персональний AI-фінансовий сервіс із банківським інтерфейсом, що допомагає розуміти фінанси, прогнозувати майбутнє та моделювати фінансові наслідки життєвих рішень.</p>
+    <p>Користувач завантажує банківські виписки за останні 12 місяців з одного або кількох банків. AI аналізує доходи, витрати, регулярні платежі, зобов'язання та споживчі патерни і створює персональний <strong>Financial Digital Twin</strong> — цифрову модель фінансового життя.</p>
+
+    <h2>Ключова відмінність</h2>
+    <p class="callout">Традиційний банкінг показує, що сталося з грошима в минулому. Ahead показує, що може статися в майбутньому.</p>
+
+    <h2>Ключові питання користувача</h2>
+    <ul>
+      <li>«Куди йдуть мої гроші?»</li>
+      <li>«Чи можу я собі це дозволити?»</li>
+      <li>«Що буде з моїми фінансами, якщо я зміню роботу, переїду, куплю житло або створю сім'ю?»</li>
+      <li>«Скільки мені потрібно накопичити?»</li>
+    </ul>
+
+    <h2>Скоуп MVP</h2>
+    <ol>
+      <li>Завантаження й аналіз виписок.</li>
+      <li>Персональна фінансова модель (Digital Twin).</li>
+      <li>Прогнозування.</li>
+      <li>Моделювання життєвих сценаріїв з порівнянням UK / Україна / Іспанія.</li>
+    </ol>
+
+    <footer>
+      <p>Курсовий проєкт + портфоліо-кейс з робочим MVP. Повний бриф — у <a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
+    </footer>
+  </main>
+  <script src="./_nav/nav.js" data-root="./"></script>
+</body>
+</html>
