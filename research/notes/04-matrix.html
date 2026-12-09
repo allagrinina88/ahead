@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Матриця — Ahead</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Ahead — порівняльна матриця 5 конкурентів, спільні патерни ринку, відмінності й відкриті питання.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f6f7;
+      --link: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --fg: #e6e8eb;
+        --muted: #a1a8b0;
+        --border: #3a3f45;
+        --surface: #1c1e21;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; overflow-wrap: anywhere; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 8px 0 16px; }
+    h2 { font-size: 1.375rem; line-height: 1.3; margin: 40px 0 8px; }
+    h3 { font-size: 1.125rem; line-height: 1.35; margin: 28px 0 8px; }
+    h4 { font-size: 1rem; margin: 20px 0 8px; }
+    p, li { max-width: 72ch; }
+    ul, ol { padding-left: 1.25rem; }
+    a { color: var(--link); }
+    a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    code {
+      font: .875em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+    }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+    pre code { border: 0; padding: 0; background: none; }
+    blockquote { margin: 16px 0; padding: 4px 16px; border-left: 4px solid var(--border); color: var(--muted); }
+    .source { font-size: .875rem; color: var(--muted); margin: 0 0 8px; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+    table { border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 10rem; max-width: 26rem; overflow-wrap: break-word; }
+    th { background: var(--surface); }
+    tr > :first-child { border-left: 0; }
+    tr > :last-child { border-right: 0; }
+    thead tr:first-child > * { border-top: 0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="source">Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/notes/04-matrix.md">04-matrix.md на GitHub</a> · HTML-версія для сайту</p>
+<h1>Порівняльна матриця 5 конкурентів — Ahead</h1>
+<p><strong>Дата перевірки:</strong> 2026-12-09 (усі сторінки, App Store, Mobbin і скріни — цього дня).
+<strong>Вхід:</strong> список і групи з <a href="./03-competitors.html">03-competitors.md</a>. Нового пошуку конкурентів не робили.
+<strong>Метод:</strong> живі публічні сторінки (лендінги, feature-сторінки, help center), App Store, Mobbin (iOS), скріни через Playwright у <a href="../screens/"><code>../screens/</code></a>. У кабінети за логіном не заходили.
+<strong>Власні скріни:</strong> тека <code>research/screens/own/</code> відсутня, тому цей крок пропущено.</p>
+<p><strong>Задача Ahead, через яку дивимось на всіх:</strong> «Чи можу я собі це дозволити?» і «Що буде з моїми фінансами, якщо…». Мета: ухвалити життєве рішення з фінансовою впевненістю.</p>
+<p><strong>Позначки в клітинках:</strong> <code>[скрін]</code> — файл у <code>research/screens/</code>; <code>[Mobbin]</code> — конкретний екран або флоу в Mobbin; <code>[сторінка]</code> / <code>[help]</code> / <code>[App Store]</code> — URL конкретної сторінки. «Доступ обмежений» означає, що екрана не видно без логіну і його немає в Mobbin, App Store чи відео.</p>
+<hr>
+<h2>Матриця</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 1 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Вісь (прив&#39;язка до Ahead)</th>
+<th>PocketSmith (ХАРД)</th>
+<th>Cleo (ХАРД)</th>
+<th>Monzo (СОФТ)</th>
+<th>monobank (СОФТ)</th>
+<th>Origin (АСПІРАЦІЙНІ)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Перший екран.</strong> Що людина бачить першим: home після входу або лендінг, якщо продукт закритий</td>
+<td><strong>Лендінг, бо кабінет закритий.</strong> Hero з донатом витрат «£7,690.76 this month» і заголовком «Manage your money like a household CFO» <a href="../screens/pocketsmith-landing-390.png">скрін</a>. Home після входу: <strong>доступ обмежений</strong>. Help описує Dashboard з віджетами (net worth, accounts, transactions, Earning &amp; spending), але не каже, що це екран після входу <a href="https://learn.pocketsmith.com/article/1485-the-customizable-dashboard-widgets">help</a></td>
+<td><strong>Home у застосунку (US-версія, Mobbin):</strong> таб Chat зі стрічкою карток «Today&#39;s money insights», серед них «Can you afford that thing?» і «Upcoming bills», а внизу поле вводу чату <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>. <strong>UK-версія (2026):</strong> лендінг з мокапом чату «I&#39;m back 👋 miss me?», «Ask me anything…» і табами Spend / Plan / Ask Cleo / Incoming <a href="../screens/cleo-uk-landing-390.png">скрін</a></td>
+<td><strong>Home у застосунку:</strong> картка рахунку з балансом, Activity (останні операції), Pots і таббар Home / Trends / Extra / Payments / Help <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a>. Підключений зовнішній банк (Barclays) показано як окрему картку <a href="https://mobbin.com/screens/f5c5680b-88b8-4289-b068-100b3484222d">Mobbin</a></td>
+<td><strong>Лендінг з мокапом home.</strong> Видно баланс «72 356 ₴», картку, кнопки переказів і список «Операції». Вгорі справа є іконка графіка, через яку відкривається «Статистика» <a href="../screens/monobank-landing-390.png">скрін</a>. Сам застосунок: <strong>доступ обмежений</strong>, у Mobbin екранів monobank не знайдено</td>
+<td><strong>Home у застосунку:</strong> картка Net worth з графіком і періодами 1W / 1M / 3M / YTD / ALL, Assets / Liabilities, нижче «Spent this month» <a href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a>. Публічна сторінка: hero «Forecast your future» з полем питання «If I have a second kid can I st…» <a href="../screens/origin-forecasting-hero-390.png">скрін</a></td>
+</tr>
+<tr>
+<td><strong>2. Ключова задача: «Чи можу я собі це дозволити / що буде з грошима далі».</strong> Як вона проходить (кроки)</td>
+<td>1) Додати бюджети й регулярні платежі в календар. 2) Подивитись прогнозний баланс на потрібну дату (hover на графіку). 3) Для «а що якщо» створити secondary scenario (Manage → Add scenario), додати в нього бюджет, напр. покупку авто, і ввімкнути його на Calendar <a href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">help: scenarios</a> · <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help: calendar</a> · <a href="../screens/pocketsmith-forecast-graph-1440.png">скрін</a>. Сам екран сценаріїв: <strong>доступ обмежений</strong></td>
+<td>1) Тап на картку «Can you afford that thing?» у стрічці. 2) Cleo в чаті: «visualize that thing you wanna buy… How much does that cost, roughly?» 3) Ввести суму. 4) Відповідь з розрахунком від поточного балансу й денних витрат <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin: екран</a> · <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу «Chatting with Cleo»</a>. Горизонт: лише найближчі дні або місяць. Чи є цей флоу в UK-версії: <strong>не підтверджено</strong></td>
+<td>1) Відкрити Trends → Balance. 2) Подивитись «left to spend»: поточний баланс мінус заплановані платежі до зарплати. Приклад Monzo: £600 − £150 council tax = «£450 left to spend» <a href="https://monzo.com/blog/balance-in-trends">блог</a> · <a href="../screens/monzo-blog-balance-in-trends-390.png">скрін</a> · <a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">help</a>. 3) Targets: «Your average monthly spending is £1,373» за 12 міс. з кнопкою «Doesn&#39;t look right?» <a href="https://mobbin.com/screens/e0ee1ad7-d20c-4667-89d4-0fc184537e39">Mobbin</a></td>
+<td>Окремого флоу «чи можу я дозволити» немає. 1) «Статистика» у верхньому правому куті. 2) Вибрати картку. 3) Свайпом перемикати витрати / заощадження / перекази / надходження, періоди день / тиждень / місяць (<a href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">rates.fm</a>, стороння стаття, оновл. 08.07.2025). Прогнозу в статті немає. Екран статистики: <strong>доступ обмежений</strong></td>
+<td>1) Поставити питання природною мовою: «Can I buy a house next year?» 2) AI відповідає текстом: «You can afford… but it will reduce your financial cushion». 3) Таблиця «Key forecast changes» Baseline → Changed (Net worth, % Success, Cash flow) <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>. 4) Додати milestone: зміна роботи, житло, шлюб, пенсія <a href="../screens/origin-forecasting-milestones-390.png">скрін</a> · <a href="https://useorigin.com/products/forecasting">сторінка</a>. Сам екран Forecasting у застосунку: <strong>доступ обмежений</strong>, у Mobbin не знайдено</td>
+</tr>
+<tr>
+<td><strong>3. «Майбутнє»: чи видно його одразу</strong></td>
+<td><strong>Частково.</strong> Прогноз є ядром продукту: щоденний баланс «up to 60 years in the future» <a href="../screens/pocketsmith-forecast-feature-390.png">скрін</a>, горизонт залежить від тарифу (Free 6 міс. … Fortune 60 р.) <a href="https://my.pocketsmith.com/plans">pricing</a>. Але живе він у Calendar, а не на першому екрані. Чи є прогноз на Dashboard: <strong>не підтверджено</strong></td>
+<td><strong>Частково.</strong> На home майбутнє — це лише «Upcoming bills» і кнопка-питання «Can you afford…» <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>. Таб Budget показує «$1,274.87 until $1,463» і «$115.90 per day», тобто прогноз до кінця місяця <a href="https://mobbin.com/flows/96881008-320d-4c75-9853-be143e66602c?tab=screens">Mobbin: флоу Budget</a>. Довгого горизонту немає</td>
+<td><strong>Ні.</strong> На home лише баланс і минулі операції <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a>. Майбутнє (left to spend до зарплати) є тільки в Trends → Balance, а горизонт обмежено поточним місяцем <a href="https://monzo.com/blog/balance-in-trends">блог</a>. Максимальний горизонт Monzo не вказує <a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">help</a></td>
+<td><strong>Ні.</strong> На home баланс і операції <a href="../screens/monobank-landing-390.png">скрін</a>, «Статистика» дивиться в минуле (<a href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">rates.fm</a>). Єдиний погляд уперед — прогрес Банки до суми цілі <a href="../screens/monobank-banka-390.png">скрін</a></td>
+<td><strong>Частково.</strong> На лендінгу Forecasting майбутнє стоїть на першому екрані («Forecast your future») <a href="../screens/origin-forecasting-hero-390.png">скрін</a>. У застосунку home показує net worth за минулі періоди, а не прогноз <a href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a>. AI-планування сховане в табі Advice → «Plan with AI» <a href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin</a></td>
+</tr>
+<tr>
+<td><strong>4. Як задача завершується:</strong> відповідь, рішення, дія, дисклеймер</td>
+<td><strong>Відповідь — число й колір.</strong> Прогнозний баланс на дату (синій = плюс, помаранчевий = мінус) <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help</a>. <strong>Дія:</strong> сценарій лишається збереженим, його можна вмикати й вимикати або прибрати в «Unused scenarios» <a href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">help</a>. Явного дисклеймера на feature-сторінці немає <a href="../screens/pocketsmith-forecast-feature-390.png">скрін</a></td>
+<td><strong>Відповідь-вердикт:</strong> «You&#39;re good for $20.00. Onwards and upwards 💕» з кнопкою «Set income». Це дія для уточнення моделі, а не план <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>. Дисклеймера на цьому екрані немає. Тон місцями з осудом (Roast mode: «I&#39;m excited to see how creatively you waste it 🔥») <a href="https://mobbin.com/screens/f3ed9a16-b926-45d9-b6fc-eecda7f863b5">Mobbin</a></td>
+<td><strong>Відповідь:</strong> «£X left to spend». <strong>Дія:</strong> поставити ціль витрат (Target), напр. «Your spending target is £800… you&#39;ve got £160.67 left to spend this month. Good luck!» <a href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>. Дисклеймер про те, що це оцінка: «an estimate… based on any upcoming payments» <a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">help</a></td>
+<td><strong>Відповіді на «чи можу» немає.</strong> Найближча дія: створити Банку, тобто вказати назву й суму, налаштувати автовідрахування чи округлення і стежити за прогресом <a href="../screens/monobank-banka-390.png">скрін</a> · <a href="https://monobank.ua/banka">сторінка</a>. Дисклеймера про прогноз немає, бо немає прогнозу</td>
+<td><strong>Відповідь + рішення + дія.</strong> Текстова відповідь, таблиця «було / стало» <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>, далі «Plan your next move: …recommendations you can apply to your plan in seconds» <a href="https://useorigin.com/products/forecasting">сторінка</a>. <strong>Дисклеймер</strong> у FAQ: «not guarantees… not a substitute for personalized advice from a financial planner» <a href="https://useorigin.com/products/forecasting">сторінка</a></td>
+</tr>
+<tr>
+<td><strong>5. Мова інтерфейсу.</strong> Є EN? Є українська?</td>
+<td>Лише <strong>EN</strong>: «only available in English», радять перекладач браузера <a href="https://learn.pocketsmith.com/other/6a6X8SseDAzhPYAS7TAoGD/using-pocketsmith-in-different-languages/6a6X8SseDDfrALCSMyX4hw">help</a>. iOS Sidekick: Languages = English <a href="https://apps.apple.com/gb/app/pocketsmith-sidekick/id1159515083">App Store UK</a>. Української <strong>немає</strong></td>
+<td>Лише <strong>EN</strong>: Languages = English <a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store UK</a>. Української <strong>немає</strong></td>
+<td><strong>EN, IT, ES</strong> <a href="https://apps.apple.com/gb/app/monzo-bank-mobile-banking/id1052238659">App Store UK</a>. Української <strong>немає</strong></td>
+<td><strong>UK + EN</strong> <a href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store UA</a>. Сайт має перемикач «Укр / Eng» <a href="../screens/monobank-landing-390.png">скрін</a>. Українська <strong>є</strong> (основна мова)</td>
+<td>Лише <strong>EN</strong>: Languages = English <a href="https://apps.apple.com/us/app/origin-ai-budget-and-track/id1637693312">App Store US</a>. Української <strong>немає</strong></td>
+</tr>
+<tr>
+<td><em>Службове: відкрито без логіну / доступ обмежений</em></td>
+<td>Відкрито: лендінг, feature-сторінки, pricing, Learn Center. Обмежено: Dashboard, Calendar, сценарії в продукті</td>
+<td>Відкрито: UK-лендінг, App Store, Mobbin (US-версія). Обмежено: UK-застосунок, UK-ціни на сайті</td>
+<td>Відкрито: help, блог, App Store, Mobbin. Обмежено: нічого критичного для осей</td>
+<td>Відкрито: лендінг, сторінка Банки, App Store. Обмежено: застосунок і особиста «Статистика»; у Mobbin екранів немає</td>
+<td>Відкрито: /products/forecasting, App Store, Mobbin (home, Advice, budget). Обмежено: екран Forecasting у застосунку</td>
+</tr>
+</tbody></table>
+</div>
+<h3>Цифри з джерелами (перевірено 2026-12-09)</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 2 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Компанія</th>
+<th>Рейтинг App Store</th>
+<th>Ціна</th>
+<th>Горизонт прогнозу</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PocketSmith</td>
+<td>3.5 / 19 оцінок (Sidekick, UK) <a href="https://apps.apple.com/gb/app/pocketsmith-sidekick/id1159515083">App Store</a></td>
+<td>Free; Foundation £9.99, Flourish £16.66, Fortune £26.66 на міс. при річній оплаті (помісячно £14.95 / £24.95 / £39.95) <a href="https://my.pocketsmith.com/plans">pricing</a></td>
+<td>Free 6 міс., Foundation 10 р., Flourish 30 р., Fortune 60 р. <a href="https://my.pocketsmith.com/plans">pricing</a>; щоденно перші 3 міс., далі щотижня <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help</a></td>
+</tr>
+<tr>
+<td>Cleo</td>
+<td>4.5 / 3.4k (UK) <a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store</a></td>
+<td>Cleo Pro £12.99/міс. (для Early Income, за legal-розділом App Store) <a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store</a></td>
+<td>Явного горизонту немає; у Budget — до кінця місяця <a href="https://mobbin.com/flows/96881008-320d-4c75-9853-be143e66602c?tab=screens">Mobbin</a></td>
+</tr>
+<tr>
+<td>Monzo</td>
+<td>4.9 / 377k (UK) <a href="https://apps.apple.com/gb/app/monzo-bank-mobile-banking/id1052238659">App Store</a></td>
+<td>Plus £5/міс., Premium £15/міс. (за блогом 16.08.2022, актуальність <strong>не підтверджено</strong>) <a href="https://monzo.com/blog/balance-in-trends">блог</a></td>
+<td><strong>Не підтверджено</strong>; за описом — до наступної зарплати <a href="https://monzo.com/blog/balance-in-trends">блог</a></td>
+</tr>
+<tr>
+<td>monobank</td>
+<td>4.9 / 985k (UA) <a href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store</a></td>
+<td>— (банк, не аналітика)</td>
+<td>Прогнозу немає</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>4.6 / 4.1K (US) <a href="https://apps.apple.com/us/app/origin-ai-budget-and-track/id1637693312">App Store</a></td>
+<td>Forecasting «included with every Origin membership»; ціна membership <strong>не підтверджено</strong> <a href="https://useorigin.com/products/forecasting">сторінка</a></td>
+<td><strong>Не підтверджено</strong> (є net worth, cash flow, retirement і «probability of success») <a href="https://useorigin.com/products/forecasting">сторінка</a></td>
+</tr>
+</tbody></table>
+</div>
+<h3>Голос користувачів (App Store, 2–3 на компанію)</h3>
+<ul>
+<li><strong>PocketSmith Sidekick (UK):</strong> «App lets down a good product» (Marklith, 23/01/2020); «Very good tool but it takes a lot of time to get used to it» (Totankamoun, 22/05/2024) <a href="https://apps.apple.com/gb/app/pocketsmith-sidekick/id1159515083">App Store</a>. Вебпродукт хвалять, а мобільний застосунок — ні.</li>
+<li><strong>Cleo (UK):</strong> «Much easier to set up now» (Mr. Meowy Meow, 16/10/2021); «Avoid at all cost — terrible customer support» (pawel23S); «Please fix the bugs!» (ellesabellsa, 25/09/2020) <a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store</a>.</li>
+<li><strong>Monzo (UK):</strong> «Absolutely LOVE Monzo» (RealMollyy, 14/08/2024); «Unreliable» (Christopher-1984, 07/11/2020) <a href="https://apps.apple.com/gb/app/monzo-bank-mobile-banking/id1052238659">App Store</a>.</li>
+<li><strong>monobank (UA):</strong> «Not bad BUT… The design and appearance is great» (u n i k o r n, 21/08/2024); «Great app!!» (eat.sleep.do.math, 14/02/2019) <a href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store</a>.</li>
+<li><strong>Origin (US):</strong> «Not quite there… financial planning… is very bare bones» (Nexxinus, 13/10/2025); «Finally a personal finances app I&#39;ll actually use» (Bax4191, 25/07/2024) <a href="https://apps.apple.com/us/app/origin-ai-budget-and-track/id1637693312">App Store</a>. Один відгук прямо каже «The forecasting tool is bare bones» (за витягом з тієї ж сторінки).</li>
+</ul>
+<hr>
+<h2>Чому взяли</h2>
+<p><strong>PocketSmith — ХАРД.</strong> Серед доступних у UK продуктів лише він має прогноз балансу на місяці й роки, мультивалютність і what-if сценарії на рівні рахунку. Майже все відкрито без логіну: feature-сторінки, pricing, Learn Center. Сильний референс для «прогнозу на 3/6/12/24 міс.» і прив&#39;язки горизонту до тарифу (freemium). Мінус: прогноз лежить у Calendar, а не на першому екрані, і в ньому багато ручної роботи (бюджети вносяться руками).</p>
+<p><strong>Cleo — ХАРД.</strong> AI-чат поверх банківських даних. Флоу «Can you afford that thing?» майже дослівно повторює наше «Чи можу я собі це дозволити?» і є в Mobbin. У лютому 2026 Cleo перезапустилась у UK. Корисний і як <strong>контрприклад тону</strong>: Roast mode з осудом суперечить нашому «спокійно, без осуду».</p>
+<p><strong>Monzo — СОФТ.</strong> Еталон UK-банкінгу для питання «куди йдуть гроші». Trends → Balance показує простий короткий прогноз «left to spend», а онбординг Targets показує AI-оцінку з кнопкою «Doesn&#39;t look right?». Це наш основний ринок і банк MVP, тож його патерни користувачі вже знають.</p>
+<p><strong>monobank — СОФТ.</strong> Еталон банкінгу в Україні, другий ринок Ahead і банк MVP. Це єдиний із п&#39;яти з українською мовою інтерфейсу, тому він дає вісь локалізації та мікрокопі. Прогнозу немає: майбутнє в ньому представлене лише Банкою з ціллю.</p>
+<p><strong>Origin — АСПІРАЦІЙНІ.</strong> Найближчий до концепції Ahead: питання природною мовою про майбутнє, life milestones, таблиця «Baseline → Changed», probability of success, редаговані припущення й дисклеймер. Ринок лише US і мова лише EN, тож це референс для патерну, а не прямий конкурент.</p>
+<hr>
+<h2>Три спільні патерни ринку</h2>
+<h3>1. Перший екран дивиться в минуле, а майбутнє сховане на другому рівні</h3>
+<p><strong>Хто:</strong> Monzo (home = баланс + Activity, майбутнє лише в Trends → Balance) <a href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a> · <a href="https://monzo.com/blog/balance-in-trends">блог</a>; monobank (баланс + операції, Статистика за минулі періоди) <a href="../screens/monobank-landing-390.png">скрін</a>; Origin (home = net worth 1W…ALL, прогноз у Advice / Forecasting) <a href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a> · <a href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin</a>; PocketSmith (прогноз у Calendar, а не на першому екрані) <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help</a>. Так роблять 4 з 5.
+<strong>Для Ahead:</strong> наша ключова відмінність — «показуємо майбутнє», тож прогноз балансу треба ставити прямо на перший екран, і тут є вільна ніша.</p>
+<h3>2. «Чи можу я собі це дозволити» = поточний баланс мінус заплановане</h3>
+<p><strong>Хто:</strong> Monzo «£600 − £150 = £450 left to spend» <a href="https://monzo.com/blog/balance-in-trends">блог</a>; Cleo «balance… $58.96, spending $9.05 per day → You&#39;re good for $20.00» <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>; PocketSmith Safe balance (beta: баланс мінус невитрачені бюджети) <a href="https://learn.pocketsmith.com/article/55-safe-balance-what-it-does-and-how-it-works">help</a> і прогноз від поточного балансу плюс бюджети <a href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">help</a> · <a href="../screens/pocketsmith-forecast-graph-1440.png">скрін</a>. Лише Origin рахує наслідки на роки вперед (net worth, % success) <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>.
+<strong>Для Ahead:</strong> коротку відповідь «так / ні на цей місяць» користувачі вже знають, тому ми маємо дати її першою, а одразу під нею показати наслідок на 3–24 місяці (Digital Twin), бо саме цього більшість не робить.</p>
+<h3>3. Відповідь закінчується ціллю, лімітом або налаштуванням, а не порівнянням варіантів і не прозорими припущеннями</h3>
+<p><strong>Хто:</strong> Monzo — Target «£800… Good luck!» <a href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>; monobank — Банка з сумою й автовідрахуванням <a href="../screens/monobank-banka-390.png">скрін</a>; Cleo — «Set income» <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>; PocketSmith — збережений сценарій без дисклеймера <a href="../screens/pocketsmith-forecast-feature-390.png">скрін</a>. Дисклеймер «не порада» і пояснення припущень є лише в Origin <a href="https://useorigin.com/products/forecasting">сторінка</a>.
+<strong>Для Ahead:</strong> кожен флоу треба завершувати трьома речами: порівнянням «було / стало» (як Origin), блоком «припущення · джерела · дата» і дисклеймером «це не фінансова порада», а вже потім дією (зберегти сценарій чи ціль).</p>
+<h2>Три відмінності</h2>
+<h3>1. Горизонт «майбутнього»: від нуля до 60 років</h3>
+<p><strong>У чому відмінність:</strong> п&#39;ятеро по-різному розуміють, наскільки далеко дивитися вперед.
+<strong>Хто як:</strong></p>
+<ul>
+<li><strong>monobank</strong> — прогнозу немає. «Статистика» показує минулі дні, тижні й місяці (<a href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">rates.fm</a>), а вперед дивиться лише прогрес Банки до суми цілі <a href="../screens/monobank-banka-390.png">скрін</a>.</li>
+<li><strong>Monzo і Cleo</strong> — до кінця місяця або до зарплати. Monzo показує «left to spend» до наступної зарплати <a href="https://monzo.com/blog/balance-in-trends">блог</a> · <a href="../screens/monzo-blog-balance-in-trends-390.png">скрін</a>, Cleo — «$1,274.87 until $1,463» і «$115.90 per day» <a href="https://mobbin.com/flows/96881008-320d-4c75-9853-be143e66602c?tab=screens">Mobbin: флоу Budget</a>.</li>
+<li><strong>PocketSmith</strong> — роки, і горизонт залежить від тарифу: Free 6 міс., Foundation 10 р., Flourish 30 р., Fortune 60 р. <a href="https://my.pocketsmith.com/plans">pricing</a> · <a href="../screens/pocketsmith-forecast-feature-390.png">скрін</a>.</li>
+<li><strong>Origin</strong> — довгострокові net worth, cash flow і retirement через milestones <a href="../screens/origin-forecasting-milestones-390.png">скрін</a> · <a href="https://useorigin.com/products/forecasting">сторінка</a>. Горизонт у роках не вказано.</li>
+</ul>
+<p><strong>Для Ahead:</strong> наші 3–24 місяці лежать між «до зарплати» і «до пенсії», тому горизонт треба назвати явно й пояснити, чому саме він (це горизонт життєвих рішень: переїзд, дитина, робота).</p>
+<h3>2. Вхід у «а що якщо»: розмова чи налаштування екранів</h3>
+<p><strong>У чому відмінність:</strong> одні ставлять питання в чаті, інші збирають сценарій вручну з бюджетів і налаштувань.
+<strong>Хто як:</strong></p>
+<ul>
+<li><strong>Через чат:</strong> Cleo — картка «Can you afford that thing?», після неї діалог і введення суми <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>. Origin — питання природною мовою «Can I buy a house next year?», відповідь текстом і таблиця «Key forecast changes» <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>.</li>
+<li><strong>Через екрани:</strong> PocketSmith — Manage → Add scenario, бюджети вручну, потім перемикач сценарію на Calendar <a href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">help</a>. Monzo — вкладка Trends → Balance / Targets <a href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>. У monobank сценаріїв немає взагалі.</li>
+</ul>
+<p><strong>Для Ahead:</strong> Generative UI може поєднати обидва підходи: питання задається в чаті, а відповідь приходить як екран зі слайдерами, який можна зберегти як сценарій.</p>
+<h3>3. Мова й ринок: локалізований лише один із п&#39;яти</h3>
+<p><strong>У чому відмінність:</strong> четверо працюють лише англійською (Monzo ще італійською й іспанською). Українська є тільки в банку, який не прогнозує.
+<strong>Хто як:</strong></p>
+<ul>
+<li><strong>PocketSmith</strong> — «only available in English», радять перекладач браузера <a href="https://learn.pocketsmith.com/other/6a6X8SseDAzhPYAS7TAoGD/using-pocketsmith-in-different-languages/6a6X8SseDDfrALCSMyX4hw">help</a>. Мультивалютність є на всіх планах <a href="https://my.pocketsmith.com/plans">pricing</a>.</li>
+<li><strong>Cleo</strong> — лише English <a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store UK</a>.</li>
+<li><strong>Origin</strong> — лише English і US-лістинг <a href="https://apps.apple.com/us/app/origin-ai-budget-and-track/id1637693312">App Store US</a>.</li>
+<li><strong>Monzo</strong> — English, Italian, Spanish <a href="https://apps.apple.com/gb/app/monzo-bank-mobile-banking/id1052238659">App Store UK</a>.</li>
+<li><strong>monobank</strong> — українська + English, на сайті перемикач «Укр / Eng» <a href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store UA</a> · <a href="../screens/monobank-landing-390.png">скрін</a>.</li>
+</ul>
+<p><strong>Для Ahead:</strong> EN + UK з прогнозом і порівнянням UK / Україна / Іспанія не закриває ніхто з п&#39;яти, тож локалізація для нас — конкурентна перевага, а не лише вимога брифу.</p>
+<h2>Три відкриті питання до PM</h2>
+<h3>1. Що Ahead показує на першому екрані після завантаження виписок?</h3>
+<p><strong>Чому виникло:</strong> 4 з 5 конкурентів показують першим екраном минуле (патерн ринку 1; рядки матриці «Перший екран» і «Майбутнє»). Origin виносить прогноз на перший екран лише на лендінгу <a href="../screens/origin-forecasting-hero-390.png">скрін</a>, а в застосунку home показує net worth <a href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a>. Матриця показує, що ніша є, але не каже, чи готова до неї наша персона.
+<strong>Варіанти:</strong></p>
+<ul>
+<li><strong>A.</strong> Прогноз балансу на 3–24 міс. як головний блок, а «куди йдуть гроші» нижче.</li>
+<li><strong>B.</strong> Звичний банківський home (баланс, витрати за категоріями) плюс помітна картка «Твій прогноз» (компроміс зі звичкою Monzo і monobank).</li>
+<li><strong>C.</strong> Поле питання «Що буде, якщо…» як головний вхід, поруч короткий прогноз (як hero Origin).</li>
+</ul>
+<h3>2. Наскільки далекий горизонт прогнозу дати у freemium?</h3>
+<p><strong>Чому виникло:</strong> PocketSmith обмежує горизонт тарифом (Free — 6 міс.) <a href="https://my.pocketsmith.com/plans">pricing</a>. Origin не робить Forecasting окремою платною опцією: «included with every Origin membership» <a href="https://useorigin.com/products/forecasting">сторінка</a>. Бриф Ahead обмежує free лише кількістю банків (5) і сценаріїв (3), а про горизонт нічого не каже (відмінність 1).
+<strong>Варіанти:</strong></p>
+<ul>
+<li><strong>A.</strong> Увесь горизонт 3–24 міс. безкоштовно, а ліміт лише на сценарії й банки, як у брифі.</li>
+<li><strong>B.</strong> Безкоштовно 3–6 міс., а 12–24 міс. — у Premium (модель PocketSmith).</li>
+<li><strong>C.</strong> Увесь горизонт безкоштовно, але порівняння країн і довгі сценарії — у Premium.</li>
+</ul>
+<h3>3. Як подавати невизначеність прогнозу?</h3>
+<p><strong>Чому виникло:</strong> конкуренти показують точність по-різному:</p>
+<ul>
+<li><strong>PocketSmith</strong> — одне точне число «accurate to the day» <a href="../screens/pocketsmith-forecast-feature-390.png">скрін</a> · <a href="../screens/pocketsmith-forecast-graph-1440.png">скрін</a>.</li>
+<li><strong>Cleo</strong> — вердикт без застережень «You&#39;re good for $20.00» <a href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>.</li>
+<li><strong>Origin</strong> — «% Success 84% → 75%» і FAQ «not guarantees» <a href="../screens/origin-forecasting-questions-to-plans-1440.png">скрін</a> · <a href="https://useorigin.com/products/forecasting">сторінка</a>.</li>
+</ul>
+<p>Бриф вимагає показувати прозорі припущення і дисклеймер, але не визначає форму (патерн ринку 3).
+<strong>Варіанти:</strong></p>
+<ul>
+<li><strong>A.</strong> Одна лінія прогнозу і поруч блок «припущення · джерела · дата».</li>
+<li><strong>B.</strong> Коридор (оптимістичний / базовий / песимістичний сценарій) з тим самим блоком припущень.</li>
+<li><strong>C.</strong> Імовірність досягнення цілі, як % Success в Origin. Це потребує моделювання на зразок Monte Carlo, і його треба окремо оцінити для MVP.</li>
+</ul>
+<hr>
+<h2>Не підтверджено / доступ обмежений</h2>
+<ul>
+<li><strong>PocketSmith:</strong> екран після входу (Dashboard чи інший); чи є прогноз на Dashboard; UI сценаріїв у продукті — <strong>доступ обмежений</strong>. На сторінці pricing не вказано ліміт кількості сценаріїв.</li>
+<li><strong>Cleo:</strong> чи є флоу «Can you afford that thing?» в UK-версії 2026 (Mobbin показує US-версію в $); ціни UK на сайті (App Store вказує лише Cleo Pro £12.99 для Early Income); точний <code>mobbin_url</code> екрана з відповіддю «You&#39;re good for $20.00» — цитовано флоу. UK-застосунок — <strong>доступ обмежений</strong>.</li>
+<li><strong>Monzo:</strong> максимальний горизонт Balance у Trends; чинні ціни Plus/Premium (джерело — блог 2022 р.).</li>
+<li><strong>monobank:</strong> особиста «Статистика» в застосунку — <strong>доступ обмежений</strong>, на офіційному сайті немає публічної інструкції (кроки взято зі сторонньої статті rates.fm). У Mobbin екранів monobank не знайдено. Прогнозу витрат чи балансу в джерелах немає.</li>
+<li><strong>Origin:</strong> екран Forecasting у застосунку — <strong>доступ обмежений</strong> (у Mobbin не знайдено, на сайті лише мокапи); ціна membership; горизонт прогнозу в роках. Чи доступний продукт у UK — не перевірялось (App Store-лістинг US).</li>
+<li><strong>Відео</strong> (YouTube з таймкодами) не використовувались. Усі UI-твердження спираються на скріни, Mobbin або сторінки.</li>
+</ul>
+<h2>Зняті скріни (<code>research/screens/</code>)</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 3 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Що на ньому</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../screens/pocketsmith-landing-390.png">pocketsmith-landing-390.png</a></td>
+<td>Перший екран лендінгу</td>
+<td><a href="https://www.pocketsmith.com/">https://www.pocketsmith.com/</a></td>
+</tr>
+<tr>
+<td><a href="../screens/pocketsmith-budgets-planning-feature-390.png">pocketsmith-budgets-planning-feature-390.png</a></td>
+<td>Hero feature-сторінки «Budget and plan…»</td>
+<td><a href="https://www.pocketsmith.com/features/budgets-and-planning/">https://www.pocketsmith.com/features/budgets-and-planning/</a></td>
+</tr>
+<tr>
+<td><a href="../screens/pocketsmith-forecast-feature-390.png">pocketsmith-forecast-feature-390.png</a></td>
+<td>Блок «Daily cashflow projections… up to 60 years»</td>
+<td>те саме</td>
+</tr>
+<tr>
+<td><a href="../screens/pocketsmith-forecast-graph-1440.png">pocketsmith-forecast-graph-1440.png</a></td>
+<td>Мокап графіка прогнозу «Forecast: $476,096.31»</td>
+<td>те саме</td>
+</tr>
+<tr>
+<td><a href="../screens/cleo-uk-landing-390.png">cleo-uk-landing-390.png</a></td>
+<td>UK-лендінг з мокапом чат-home</td>
+<td><a href="https://web.meetcleo.com/uk">https://web.meetcleo.com/uk</a></td>
+</tr>
+<tr>
+<td><a href="../screens/monzo-blog-balance-in-trends-390.png">monzo-blog-balance-in-trends-390.png</a></td>
+<td>Блог про Balance in Trends</td>
+<td><a href="https://monzo.com/blog/balance-in-trends">https://monzo.com/blog/balance-in-trends</a></td>
+</tr>
+<tr>
+<td><a href="../screens/monzo-help-trends-390.png">monzo-help-trends-390.png</a></td>
+<td>Help: Spending, Balance and Targets</td>
+<td><a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web</a></td>
+</tr>
+<tr>
+<td><a href="../screens/monobank-landing-390.png">monobank-landing-390.png</a></td>
+<td>Лендінг з мокапом home застосунку</td>
+<td><a href="https://monobank.ua/">https://monobank.ua/</a></td>
+</tr>
+<tr>
+<td><a href="../screens/monobank-banka-390.png">monobank-banka-390.png</a></td>
+<td>Сторінка «Банка»</td>
+<td><a href="https://monobank.ua/banka">https://monobank.ua/banka</a></td>
+</tr>
+<tr>
+<td><a href="../screens/origin-forecasting-hero-390.png">origin-forecasting-hero-390.png</a></td>
+<td>Hero «Forecast your future» з полем питання</td>
+<td><a href="https://useorigin.com/products/forecasting">https://useorigin.com/products/forecasting</a></td>
+</tr>
+<tr>
+<td><a href="../screens/origin-forecasting-milestones-390.png">origin-forecasting-milestones-390.png</a></td>
+<td>«Plan for life&#39;s moments» (milestones)</td>
+<td>те саме</td>
+</tr>
+<tr>
+<td><a href="../screens/origin-forecasting-questions-to-plans-1440.png">origin-forecasting-questions-to-plans-1440.png</a></td>
+<td>Чат «Can I buy a house next year?» + «Key forecast changes»</td>
+<td>те саме</td>
+</tr>
+</tbody></table>
+</div>
+
+  </main>
+  <script src="../../_nav/nav.js" data-root="../../"></script>
+</body>
+</html>

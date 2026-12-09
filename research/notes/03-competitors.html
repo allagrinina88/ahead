@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Конкуренти — Ahead</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Ahead — список конкурентів для UX-аналізу: хард, софт і аспіраційні.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f6f7;
+      --link: #0b57d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --fg: #e6e8eb;
+        --muted: #a1a8b0;
+        --border: #3a3f45;
+        --surface: #1c1e21;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; overflow-wrap: anywhere; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 8px 0 16px; }
+    h2 { font-size: 1.375rem; line-height: 1.3; margin: 40px 0 8px; }
+    h3 { font-size: 1.125rem; line-height: 1.35; margin: 28px 0 8px; }
+    h4 { font-size: 1rem; margin: 20px 0 8px; }
+    p, li { max-width: 72ch; }
+    ul, ol { padding-left: 1.25rem; }
+    a { color: var(--link); }
+    a:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    code {
+      font: .875em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+    }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+    pre code { border: 0; padding: 0; background: none; }
+    blockquote { margin: 16px 0; padding: 4px 16px; border-left: 4px solid var(--border); color: var(--muted); }
+    .source { font-size: .875rem; color: var(--muted); margin: 0 0 8px; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+    table { border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 10rem; max-width: 26rem; overflow-wrap: break-word; }
+    th { background: var(--surface); }
+    tr > :first-child { border-left: 0; }
+    tr > :last-child { border-right: 0; }
+    thead tr:first-child > * { border-top: 0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="source">Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/notes/03-competitors.md">03-competitors.md на GitHub</a> · HTML-версія для сайту</p>
+<h1>Конкуренти для UX-аналізу — Ahead</h1>
+<p><strong>Дата перевірки:</strong> 2026-12-09
+<strong>Метод:</strong> вебпошук і відкриття сайтів (лендінги, pricing, help center), пошук у Mobbin. Ціни й функції взяті з офіційних сторінок або з профільних медіа. Де підтвердити не вдалося, так і позначено.</p>
+<p><strong>Базова задача користувача.</strong> Зрозуміти, куди йдуть гроші, і з упевненістю ухвалити життєве рішення, знаючи його фінансові наслідки в майбутньому.</p>
+<h2>Критерії груп</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 1 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Група</th>
+<th>Критерій</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ХАРД</strong></td>
+<td>Той самий тип продукту: персональна фінаналітика + прогноз/планування на основі реальних транзакцій. Та сама аудиторія. Наш ринок: UK, а також Україна.</td>
+</tr>
+<tr>
+<td><strong>СОФТ</strong></td>
+<td>Інший тип продукту (банк, калькулятор, сервіс вартості життя), але та сама базова задача: зрозуміти гроші або оцінити наслідки рішення.</td>
+</tr>
+<tr>
+<td><strong>АСПІРАЦІЙНІ</strong></td>
+<td>Еталони, які найзрозуміліше показують майбутнє: прогноз, сценарії, життєві події, припущення. Ринок може бути інший (переважно US).</td>
+</tr>
+</tbody></table>
+</div>
+<h2>Зведена таблиця</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 2 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Назва</th>
+<th>Група</th>
+<th>Ринок</th>
+<th>Відкрито без логіну (коротко)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Emma</td>
+<td>ХАРД</td>
+<td>UK</td>
+<td>Лендінг, feature-сторінки, порівняння планів, публічний help center. У Mobbin не знайдено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Snoop (Vanquis Banking Group)</td>
+<td>ХАРД</td>
+<td>UK</td>
+<td>Лендінг, ціна Snoop Plus, список банків. Help center видно лише частково. У Mobbin не знайдено</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cleo</td>
+<td>ХАРД</td>
+<td>UK (перезапуск 2026, waitlist), US</td>
+<td>Прес-релізи. Сайт віддав 403 автоматичному запиту. <strong>Є в Mobbin (iOS)</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>finerd.ai (Fractal)</td>
+<td>ХАРД</td>
+<td>Україна + міжнародний</td>
+<td>Лендінг англійською, help center. Pricing є, але не прочитано. У Mobbin не перевірявся</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PocketSmith</td>
+<td>ХАРД</td>
+<td>NZ-продукт, підтримує банки UK, ціни в GBP</td>
+<td>Лендінг, feature-тури, повний pricing, Learn Center, блог. Free-план. У Mobbin не перевірявся</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Monzo</td>
+<td>СОФТ</td>
+<td>UK</td>
+<td>Публічний help center і блог про Trends. <strong>Є в Mobbin (iOS)</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Revolut</td>
+<td>СОФТ</td>
+<td>UK, ЄС (зокрема ES), глобально</td>
+<td>Help center і блог (публічні, але автоматичний запит отримав 403). <strong>Є в Mobbin (iOS)</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>monobank (Universal Bank)</td>
+<td>СОФТ</td>
+<td>Україна</td>
+<td>Лендінг, база знань, «Жива статистика» (агреговані дані). У Mobbin не знайдено</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Numbeo</td>
+<td>СОФТ</td>
+<td>Глобально (UK / UA / ES)</td>
+<td><strong>Увесь продукт</strong> (порівняння міст і країн) без логіну</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MoneyHelper (Money and Pensions Service)</td>
+<td>СОФТ</td>
+<td>UK</td>
+<td><strong>Усі калькулятори</strong> без логіну</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Monarch</td>
+<td>АСПІРАЦІЙНІ</td>
+<td>US (+ Canada); підтримка UK не підтверджена</td>
+<td>Лендінг, сторінка Plus. <strong>Є в Mobbin (iOS + web, зокрема екран Forecasting)</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Origin</td>
+<td>АСПІРАЦІЙНІ</td>
+<td>US</td>
+<td>Лендінг, детальна сторінка Forecasting, help center (Zendesk). <strong>Є в Mobbin (iOS)</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>ProjectionLab</td>
+<td>АСПІРАЦІЙНІ</td>
+<td>Глобально, UK-пресет податків</td>
+<td>Лендінг, pricing, публічний help center, changelog, блог. Free-тир після реєстрації. У Mobbin не знайдено</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Boldin (раніше NewRetirement)</td>
+<td>АСПІРАЦІЙНІ</td>
+<td>US</td>
+<td>Лише лендінг. Help center і pricing на головній не знайдено. У Mobbin не перевірявся</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2>1. ХАРД</h2>
+<h3>Emma — Emma Technologies, UK</h3>
+<ul>
+<li><strong>Група:</strong> ХАРД</li>
+<li><strong>Чому тут:</strong> найвідоміший у UK агрегатор рахунків через Open Banking (за даними Emma, понад 60 банків і фінустанов UK). Категоризує транзакції, знаходить підписки та регулярні платежі. Аудиторія: молоді дорослі з кількома рахунками. Прогнозу на роки немає, лише «скільки лишиться до кінця місяця» (Plus).</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>онбординг із підключенням кількох банків через Open Banking (порядок кроків, як пояснюють безпеку);</li>
+<li>виявлення й керування підписками та регулярними платежами (Basic → Plus: bill reminders);</li>
+<li>редагування категорій і власні категорії (у нас це метрика «точність AI»);</li>
+<li>paywall і розподіл функцій між 4 тирами (Basic / Plus / Pro / Ultimate): корисно для нашого freemium.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг, feature-сторінки (<code>/features/tracking</code>, <code>/features/save</code> тощо), порівняння планів (<code>/plans/compare-emma-plans</code>), help center (help.emma-app.com, розділи Budgeting, Recurring payments, Transactions, Open Banking, Analytics). Скриншоти в App Store. Вебзастосунок web.emma-app.com — лише для premium. <strong>У Mobbin у моєму пошуку не знайдено.</strong> Закрито: сам продукт.</li>
+<li><strong>Ціни:</strong> джерела розходяться (App Store: «від £4.99/міс»; Which?: Plus £5.99, Pro £9.99, Ultimate £14.99). Перед використанням перевірити на сайті.</li>
+<li><strong>Джерела:</strong> <a href="https://emma-app.com">emma-app.com</a> · <a href="https://help.emma-app.com/en/">help.emma-app.com</a> · <a href="https://apps.apple.com/gb/app/id1270062373">App Store UK</a></li>
+</ul>
+<h3>Snoop — Snoop (Vanquis Banking Group), UK</h3>
+<ul>
+<li><strong>Група:</strong> ХАРД</li>
+<li><strong>Чому тут:</strong> UK-застосунок, підключає великі банки UK, знаходить рахунки й підписки, порівнює витрати з минулим місяцем. У серпні 2026 запустив <strong>Future You</strong>: персональну проєкцію накопичень на основі реальних правил Auto Saver і round-ups. Це найближчий UK-аналог «прогнозу з власних даних».</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>Future You: як візуалізують проєкцію, як змінюють горизонт і внесок, як формулюють, що прогноз ілюстративний, а не гарантований;</li>
+<li>виявлення регулярних платежів і пропозиції «ви переплачуєте» (bills/subscriptions);</li>
+<li>порівняння витрат за категоріями й мерчантами «цей місяць vs минулий»;</li>
+<li>тон комунікації: спокійний, «money-saving», без осуду.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг snoop.app (функції, ціна Snoop Plus £5.99/міс або £47.99/рік, сторінка <code>/banks</code>), сторінка Vanquis про Snoop, новини про Future You у профільних медіа. Help center (Zendesk) видно частково, з головної знайшлася лише стаття про скарги. <strong>У Mobbin у моєму пошуку не знайдено.</strong> Екрани Future You публічно не бачила, лише описи.</li>
+<li><strong>Джерела:</strong> <a href="https://snoop.app">snoop.app</a> · <a href="https://fintech.global/2026/08/19/snoop-launches-future-you-savings-visualisation-tool/">fintech.global — Future You, 19.08.2026</a> · <a href="https://www.vanquis.co.uk/products/snoop">vanquis.co.uk/products/snoop</a></li>
+</ul>
+<h3>Cleo — Cleo AI, UK / US</h3>
+<ul>
+<li><strong>Група:</strong> ХАРД</li>
+<li><strong>Чому тут:</strong> AI-асистент у форматі чату поверх банківських даних, відповідає на питання на кшталт «скільки я витратив на доставку їжі». 5 лютого 2026 почав поетапний перезапуск у UK (waitlist в App Store). Це прямий референс для нашого AI-асистента.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>чат як головний інтерфейс: як у відповідях з&#39;являються картки, графіки, кнопки (наш Generative UI);</li>
+<li>сценарій «Can you afford that thing?» (є в Mobbin): максимально близький до нашого «Чи можу я собі це дозволити?»;</li>
+<li>тон: Roast / Hype mode. <strong>Контрприклад</strong> для нас, бо в брифі тон «спокійний, без осуду»;</li>
+<li>як у UK-версії розділено безкоштовний чат і Cleo Pro (сильніша модель, голос, пам&#39;ять чату).</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> прес-релізи про перезапуск у UK, App Store. Сторінка web.meetcleo.com/uk віддала 403 автоматичному запиту, тож її вміст не перевірено напряму. <strong>Є в Mobbin (iOS): чат, «Can you afford that thing», Borrow, онбординг-чат.</strong> Скриншоти в Mobbin, імовірно, з US-версії.</li>
+<li><strong>Не підтверджено:</strong> чи waitlist у UK уже відкритий для всіх; ціни в UK.</li>
+<li><strong>Джерела:</strong> <a href="https://tools.prnewswire.com/en-us/live/20823/release/20260205EN78984">PR Newswire, 05.02.2026</a> · <a href="https://itbrief.co.uk/story/cleo-relaunches-uk-ai-money-app-to-ease-cash-anxiety">IT Brief UK</a> · <a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin: Cleo</a></li>
+</ul>
+<h3>finerd.ai — Fractal, Україна</h3>
+<ul>
+<li><strong>Група:</strong> ХАРД</li>
+<li><strong>Чому тут:</strong> єдиний знайдений український гравець, який робить те саме, що й ми. Запущений 18.09.2026. Підключає monobank і ПриватБанк, AI категоризує транзакції й запам&#39;ятовує виправлення, знаходить регулярні платежі й підписки, має прогнози, кілька валют (зокрема UAH, GBP, EUR), сімейні фінанси й борги. Підключається до Claude і ChatGPT через MCP.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>підключення monobank і ПриватБанку: наші банки MVP для України;</li>
+<li>як AI вчиться на виправленнях категорій (у нас це метрика «точність AI»);</li>
+<li>мультивалютність: як зводять UAH, GBP і EUR в одну картину;</li>
+<li>екран прогнозу й цілей (проєкція накопичень і net worth).</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг (англійською, з вебскриншотами й мобільними скриншотами), help center (help.finerd.ai), сторінка <code>/pricing</code> (її вміст не прочитано). Є iOS, Android і веб. Основний CTA — безкоштовний trial. <strong>У Mobbin не перевірявся.</strong></li>
+<li><strong>Не підтверджено:</strong> ціна Pro; глибина функції прогнозів (горизонт, сценарії).</li>
+<li><strong>Джерела:</strong> <a href="https://forbes.ua/news/fractal-zapustila-zastosunok-finerdai-dlia-obliku-osobistix-finansiv-18092026-42179">Forbes Україна, 18.09.2026</a> · <a href="https://finerd.ai">finerd.ai</a></li>
+</ul>
+<h3>PocketSmith — PocketSmith, Нова Зеландія (працює на ринку UK)</h3>
+<ul>
+<li><strong>Група:</strong> ХАРД</li>
+<li><strong>Чому тут:</strong> персональна фінаналітика з <strong>прогнозом щоденного балансу</strong>: від 6 місяців (Free) до 60 років (Fortune). Має банківські фіди UK, мультивалютність, ціни в GBP. Серед UK-доступних продуктів найближчий до нашого «прогнозу на 3/6/12/24 міс.».</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>календар бюджету з очікуваними балансами (forecast calendar);</li>
+<li>Safe Balance: скільки можна безпечно витратити з урахуванням майбутніх доходів і витрат;</li>
+<li>мультивалютність і зведення кількох банків або країн;</li>
+<li>як горизонт прогнозу прив&#39;язаний до тирів (6 міс → 10 → 30 → 60 років): ідея для freemium.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг, feature-тури (Calendar &amp; forecasting, Multi-currency), повний pricing (my.pocketsmith.com/plans: Free / Foundation £9.99 / Flourish £16.66 / Fortune £26.66 на міс. при річній оплаті), Learn Center (learn.pocketsmith.com), FAQ, блог, Product Updates. Free-план вимагає реєстрації. <strong>У Mobbin не перевірявся.</strong></li>
+<li><strong>Не підтверджено:</strong> чи є явні what-if сценарії (на сторінках про них не сказано).</li>
+<li><strong>Джерела:</strong> <a href="https://www.pocketsmith.com">pocketsmith.com</a> · <a href="https://my.pocketsmith.com/plans">my.pocketsmith.com/plans</a> · <a href="https://learn.pocketsmith.com">learn.pocketsmith.com</a></li>
+</ul>
+<hr>
+<h2>2. СОФТ</h2>
+<h3>Monzo — Monzo Bank, UK</h3>
+<ul>
+<li><strong>Група:</strong> СОФТ</li>
+<li><strong>Чому тут:</strong> це банк, а не фінаналітика, але вкладка Trends розв&#39;язує нашу задачу «куди йдуть гроші й скільки лишиться». Balance у Trends показує залишок після запланованих рахунків, є Targets. Еталон UX банкінгу UK і банк нашого MVP.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>Trends → Balance: «left to spend» з урахуванням майбутніх платежів (простий короткостроковий прогноз);</li>
+<li>календар регулярних платежів і підписок (є в Mobbin);</li>
+<li>онбординг Targets: «Your average monthly spending is £1,373» за 12 місяців і кнопка «Doesn&#39;t look right?», тобто AI-оцінка, яку користувач може виправити;</li>
+<li>експорт виписки (CSV/PDF): потрібен для нашого імпорту.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> help center (статті про Trends, Spending/Balance/Targets, Left to spend), блог (<code>/blog/balance-in-trends</code>, <code>/blog/targets-in-trends</code>), спільнота community.monzo.com. <strong>Є в Mobbin (iOS): Trends, календар платежів, Targets.</strong></li>
+<li><strong>Джерела:</strong> <a href="https://monzo.com/blog/balance-in-trends">Monzo блог: Balance in Trends</a> · <a href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">Help: Spending, Balance and Targets</a> · <a href="https://mobbin.com/screens/e0ee1ad7-d20c-4667-89d4-0fc184537e39">Mobbin: Monzo</a></li>
+</ul>
+<h3>Revolut — Revolut, UK / ЄС / глобально</h3>
+<ul>
+<li><strong>Група:</strong> СОФТ</li>
+<li><strong>Чому тут:</strong> мультивалютний банк, основний для нашої персони (IT/фриланс, кілька валют). Analytics зводить витрати й заплановані платежі з усіх рахунків Revolut, є бюджети з урахуванням майбутніх платежів. AI-асистент AIR (квітень 2026) відповідає на «Where&#39;s my money going?», «How much can I save this month?».</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>Analytics: перемикання день / тиждень / місяць / рік, порівняння з попереднім періодом, мультивалюта;</li>
+<li>створення бюджету (екран «Set spending budget» з «Last 30 days» як підказкою, є в Mobbin);</li>
+<li>AIR: як AI-асистент вбудований у банківський застосунок;</li>
+<li>експорт виписок: банк нашого MVP.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> help center (розділ Budgeting &amp; Analytics; публічний, але автоматичний запит отримав 403, вміст підтверджено через пошук), блог (про spending analytics, про AIR). <strong>Є в Mobbin (iOS): бюджети, налаштування періоду, головний екран зі «Spent this month».</strong></li>
+<li><strong>Не підтверджено:</strong> чи бюджетні ліміти доступні лише на платних планах (є лише стороннє джерело).</li>
+<li><strong>Джерела:</strong> <a href="https://help.revolut.com/help/app-features/budgeting-and-analytics/how-does-the-analytics-feature-work/">Help: How does Analytics work</a> · <a href="https://www.revolut.com/blog/post/air-ai-by-revolut/">Блог: AIR</a> · <a href="https://mobbin.com/screens/fd4141ce-52a5-4b6e-adcd-afce1d423675">Mobbin: Revolut</a></li>
+</ul>
+<h3>monobank — Universal Bank, Україна</h3>
+<ul>
+<li><strong>Група:</strong> СОФТ</li>
+<li><strong>Чому тут:</strong> головний банк для української частини аудиторії й банк нашого MVP. Розділ «Статистика» (витрати, накопичення, перекази між своїми картками, доходи) відповідає на «куди йдуть гроші». Еталон UX для українського ринку.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>«Статистика»: категорії, перемикання між графіком і списком операцій у категорії;</li>
+<li>формат і зміст виписок (PDF/CSV), які користувач завантажить в Ahead;</li>
+<li>«Банки» й накопичення: як показують ціль і прогрес;</li>
+<li>тон і мікрокопі українською (для локалізації UK-інтерфейсу).</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг monobank.ua, база знань (<code>/knowledge-base</code>) з інструкціями й відео, «Жива статистика» (<code>/dashboard</code>, лише агреговані дані по всіх клієнтах), тарифи (<code>/documents</code>). Скриншоти в App Store / Google Play. <strong>У Mobbin у моєму пошуку не знайдено.</strong> Особиста статистика доступна лише в застосунку.</li>
+<li><strong>Не підтверджено:</strong> наявність лімітів або бюджетів витрат у застосунку.</li>
+<li><strong>Джерела:</strong> <a href="https://www.monobank.ua">monobank.ua</a> · <a href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">rates.fm: Статистика в monobank</a> · <a href="https://mezha.ua/news/monobank-onoviv-dashbord-304881/">mezha.ua: оновлення дашборду</a></li>
+</ul>
+<h3>Numbeo — Numbeo, глобально</h3>
+<ul>
+<li><strong>Група:</strong> СОФТ</li>
+<li><strong>Чому тут:</strong> крауд-база вартості життя. Порівняння міст розв&#39;язує частину нашої задачі «що буде, якщо я переїду». Numbeo — одне з джерел даних у брифі Ahead, тож треба знати, як дані виглядають «сирими».</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>порівняння двох міст: індекси (без оренди / з орендою / купівельна спроможність) і «еквівалентна зарплата» (наприклад, £6,600 у Лондоні ≈ £4,282.5 у Мадриді, net після податку, з орендою);</li>
+<li>як показано <strong>дату оновлення й кількість контриб&#39;юторів</strong> (London: оновлено 06.12.2026, 373 контриб&#39;ютори за 12 міс.). Це патерн прозорості, який нам потрібен;</li>
+<li>деталізація за статтями цін: як не перевантажити таблицю на мобільному;</li>
+<li>умови Data API / ліцензії (для нашої інтеграції).</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> <strong>весь функціонал порівняння</strong>, Cost of Living Estimator, сторінки міст і країн. Платні лише Data API, Data License і Premium. У Mobbin не перевірявся (сайт-довідник, малоймовірно).</li>
+<li><strong>Джерела:</strong> <a href="https://www.numbeo.com/cost-of-living/compare_cities.jsp?country1=United+Kingdom&city1=London&country2=Spain&city2=Madrid">Numbeo: London vs Madrid</a> · <a href="https://www.numbeo.com/cost-of-living/compare_cities.jsp">Numbeo: Compare cities</a></li>
+</ul>
+<h3>MoneyHelper — Money and Pensions Service (державний сервіс), UK</h3>
+<ul>
+<li><strong>Група:</strong> СОФТ</li>
+<li><strong>Чому тут:</strong> безкоштовні державні калькулятори UK для конкретних життєвих подій: народження дитини, купівля житла, пенсія, розлучення, звільнення. Це «сценарії» нашого продукту, але без прив&#39;язки до реальних транзакцій.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>Baby costs calculator: як структурують витрати на подію (обов&#39;язкові / додаткові) і скільки та як довго треба відкладати до дати;</li>
+<li>Mortgage affordability calculator: покрокові питання (<code>?step=annual-income</code>) і подача результату «чи можу я собі дозволити»;</li>
+<li>Budget Planner: структура доходів і витрат UK-домогосподарства;</li>
+<li>тон і дисклеймери державного сервісу (інформаційна допомога, не порада).</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> <strong>усі калькулятори</strong> (Budget Planner, Baby costs, Mortgage affordability / repayment, Stamp Duty, Pension, Salary, Redundancy, Divorce, Savings), статті й блог про життєві події. Автоматичний запит отримав 403, наявність інструментів підтверджено через пошукову видачу.</li>
+<li><strong>Джерела:</strong> <a href="https://moneyhelper.org.uk/en/tools-and-calculators">Tools &amp; calculators</a> · <a href="https://www.moneyhelper.org.uk/en/family-and-care/becoming-a-parent/baby-costs-calculator">Baby costs calculator</a> · <a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/mortgage-affordability-calculator?step=annual-income">Mortgage affordability calculator</a></li>
+</ul>
+<hr>
+<h2>3. АСПІРАЦІЙНІ</h2>
+<h3>Monarch — Monarch Money, US</h3>
+<ul>
+<li><strong>Група:</strong> АСПІРАЦІЙНІ</li>
+<li><strong>Чому тут:</strong> поєднує реальні транзакції з довгостроковим <strong>Forecasting</strong> (тир Plus): часова шкала життєвих подій (career break, retirement тощо), кнопки «Edit assumptions» і «Add event», walkthrough. Це майже точний референс нашого екрана сценаріїв. На Core-плані є коротка cash flow projection на основі регулярних платежів.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>екран Forecasting (web, є в Mobbin): графік net worth + таймлайн подій + KPI (net worth at retirement, retirement age);</li>
+<li>«Edit assumptions»: як показують і редагують припущення;</li>
+<li>Cash Flow і Recurring: перехід від минулого до майбутнього;</li>
+<li>AI Assistant у сайдбарі.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг, сторінка Monarch Plus (з дисклеймером «Projections… are hypothetical»). Help center (help.monarch.com) існує, але автоматичний запит отримав 403. <strong>Є в Mobbin (iOS + web): Dashboard, Cash Flow, Budget, Forecasting.</strong></li>
+<li><strong>Не підтверджено:</strong> підтримка банків UK (офіційно не знайдено; за непрямими даними, лише US і Canada, без конвертації валют).</li>
+<li><strong>Джерела:</strong> <a href="https://www.monarch.com/landing/monarch-plus">monarch.com/landing/monarch-plus</a> · <a href="https://mobbin.com/screens/5e89139f-dd8a-4caa-b565-3ae708caf14b">Mobbin: Monarch Forecasting (web)</a> · <a href="https://www.thepennyhoarder.com/budgeting/monarch-money-review/">The Penny Hoarder review 2026</a></li>
+</ul>
+<h3>Origin — Origin, US</h3>
+<ul>
+<li><strong>Група:</strong> АСПІРАЦІЙНІ</li>
+<li><strong>Чому тут:</strong> найближчий до нашої концепції: AI Financial Advisor + Forecasting на підключених даних. Life milestones (зміна роботи, купівля житла, шлюб, дитина, пенсія), питання природною мовою («Can I buy a house next year?», «What if I want to move to NYC?»), Monte Carlo з ймовірністю успіху, редаговані припущення з оновленням у реальному часі.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>питання «а що якщо» в чаті → оновлений план (наш Generative UI);</li>
+<li>додавання life milestone і як він змінює прогноз;</li>
+<li>діапазон результатів і «probability of success» замість однієї лінії;</li>
+<li>як подано припущення (податки, інфляція, ріст інвестицій) і дисклеймер «не заміна персональної поради».</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг, детальна сторінка <code>/products/forecasting</code> (з мокапами чату й графіка), Resources, help center (Zendesk). <strong>Є в Mobbin (iOS): головний екран з net worth, Advice / «Plan with AI», онбординг.</strong> Екрани саме Forecasting у Mobbin не знайшла.</li>
+<li><strong>Не підтверджено:</strong> ціна (на сторінках не вказано).</li>
+<li><strong>Джерела:</strong> <a href="https://useorigin.com/products/forecasting">useorigin.com/products/forecasting</a> · <a href="https://useorigin.com">useorigin.com</a> · <a href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin: Origin</a></li>
+</ul>
+<h3>ProjectionLab — ProjectionLab, глобально (UK-пресет)</h3>
+<ul>
+<li><strong>Група:</strong> АСПІРАЦІЙНІ</li>
+<li><strong>Чому тут:</strong> еталон сценарного планування: milestones, life events (part-time, перерва на подорожі, купівля житла, переїзди, «black swan»), порівняння планів, Monte Carlo, Sankey cash flow. Має податковий пресет UK. Дані вносяться вручну, а не з транзакцій: тут найбільша відмінність від Ahead.</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>таймлайн плану з milestones і подіями;</li>
+<li>порівняння кількох планів (Projections → «how different plans compare»);</li>
+<li>Chance of Success і як пояснюють Monte Carlo нефахівцю;</li>
+<li>Sankey-діаграма cash flow як спосіб показати «куди йдуть гроші» в майбутньому.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лендінг, pricing (Basic $0, Premium $129/рік, Pro $549/рік), <strong>публічний help center</strong> (Getting Started, Household &amp; Milestones, Projections, Chance of Success, Taxes), changelog, блог, глосарій <code>/financial-terms</code>. Sandbox без реєстрації на сайті не знайдено. <strong>У Mobbin у моєму пошуку не знайдено.</strong></li>
+<li><strong>Джерела:</strong> <a href="https://projectionlab.com">projectionlab.com</a> · <a href="https://projectionlab.com/pricing">Pricing</a> · <a href="https://projectionlab.com/help">Help Center</a></li>
+</ul>
+<h3>Boldin (раніше NewRetirement) — Boldin, US</h3>
+<ul>
+<li><strong>Група:</strong> АСПІРАЦІЙНІ</li>
+<li><strong>Чому тут:</strong> «панорамне» планування: what-if сценарії, Monte Carlo, cash flow, рекомендації, Boldin AI відповідає на питання про план природною мовою. Сильний приклад того, як зробити довгострокове планування зрозумілим нефахівцю. Орієнтований на пенсійне планування US (Social Security, Medicare).</li>
+<li><strong>Що вивчити:</strong><ul>
+<li>what-if сценарії та їх порівняння;</li>
+<li>персональні рекомендації («можливості й помилки у вашому плані»);</li>
+<li>як AI-асистент відповідає в контексті плану користувача.</li>
+</ul>
+</li>
+<li><strong>Відкрито без логіну:</strong> лише лендінг. Pricing і help center на головній не знайдено, усі CTA ведуть на реєстрацію / free trial. <strong>У Mobbin не перевірявся.</strong> Найменш доступний для аналізу з усього списку.</li>
+<li><strong>Не підтверджено:</strong> структура тирів і ціни; публічні калькулятори без логіну.</li>
+<li><strong>Джерела:</strong> <a href="https://www.boldin.com">boldin.com</a></li>
+</ul>
+<hr>
+<h2>Відкинуті та не включені кандидати</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Таблиця 3 (прокручується горизонтально)">
+<table>
+<thead>
+<tr>
+<th>Кандидат</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Moneyhub</strong> (UK)</td>
+<td>Мав сильний прогноз (cash projections на роки, додавання великих витрат). Але <strong>споживчий застосунок закрито</strong>: офіційна дата виведення 14.08.2026. Компанія пішла в B2B. Можна згадати в аналізі як «урок ринку».</td>
+</tr>
+<tr>
+<td><strong>Money Dashboard</strong> (UK)</td>
+<td>Закритий 31.10.2023.</td>
+</tr>
+<tr>
+<td><strong>Yolt</strong> (UK)</td>
+<td>Застосунок закрито у грудні 2021 (джерела розходяться щодо точної дати).</td>
+</tr>
+<tr>
+<td><strong>YNAB</strong> (US, працює в UK)</td>
+<td>Є в брифі. Не включено, бо в СОФТ лімітом пройшли сильніші за задачею кандидати. YNAB — zero-based бюджет на поточний період, без прогнозу. Direct import у UK/ЄС тепер через Plaid з обмеженим покриттям банків (TrueLayer пішов у 2025). Варто глянути окремо лише патерн file import (CSV).</td>
+</tr>
+<tr>
+<td><strong>Copilot Money</strong> (US)</td>
+<td>Є в Mobbin із сильним візуалом (Recurrings, категорії), але функції прогнозу й ринок UK не перевіряла, тож не включено.</td>
+</tr>
+<tr>
+<td><strong>«Можна», Purple Wallet, Wallet, Дзен-мані</strong> (Україна)</td>
+<td>Знайдені в пошуку як українські фінзастосунки 2026, але функції (прогнози, сценарії) не перевірено. «Можна» показує, скільки можна витратити до зарплати (вузький кейс). Кандидати на догляд, якщо українському ринку знадобиться більше прикладів.</td>
+</tr>
+</tbody></table>
+</div>
+<h2>З кого почати аналіз</h2>
+<ol>
+<li><strong>Monarch (Forecasting) і Origin.</strong> Найближчі до ядра Ahead: майбутнє на реальних даних, life events, редаговані припущення, AI-питання «а що якщо». Monarch має в Mobbin веб-екран Forecasting, Origin має публічну детальну сторінку Forecasting. Тут дивимось головний екран сценарію.</li>
+<li><strong>Cleo.</strong> Референс AI-асистента в чаті та «Can you afford that thing?». Є в Mobbin. Аналізувати і як приклад, і як контрприклад тону (у нас спокійний, без осуду).</li>
+<li><strong>PocketSmith.</strong> Єдиний доступний у UK продукт із прогнозом балансу на місяці й роки та мультивалютністю. Відкриті pricing, feature-тури й Learn Center. Корисний для логіки «горизонт прогнозу × тир».</li>
+<li><strong>Monzo + Numbeo.</strong> Monzo — еталон UK-банкінгу для «куди йдуть гроші» й «left to spend» (багато в Mobbin). Numbeo — сирий вигляд даних для порівняння країн і готовий патерн прозорості (дата оновлення + кількість контриб&#39;юторів).</li>
+<li><strong>finerd.ai.</strong> Єдиний прямий конкурент в Україні з monobank / ПриватБанком, AI-категоризацією й мультивалютою. Дивитися онбординг і підключення українських банків.</li>
+</ol>
+<blockquote>
+<p>Примітка: цифри, ціни й дати в цьому файлі — з указаних джерел станом на 2026-12-09. Перед використанням у кейсі перевірити ще раз.</p>
+</blockquote>
+
+  </main>
+  <script src="../../_nav/nav.js" data-root="../../"></script>
+</body>
+</html>

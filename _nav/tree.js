@@ -9,5 +9,13 @@
  * Гілка з'являється разом зі своєю першою сторінкою.
  */
 window.NAV_TREE = [
-  { title: "Стартова сторінка", path: "index.html" }
+  { title: "Стартова сторінка", path: "index.html" },
+  {
+    branch: "Дослідження",
+    pages: [
+      { title: "03 · Конкуренти", path: "research/notes/03-competitors.html" },
+      { title: "04 · Матриця конкурентів", path: "research/notes/04-matrix.html" },
+      { title: "Скріни", path: "research/screens/index.html" }
+    ]
+  }
 ];

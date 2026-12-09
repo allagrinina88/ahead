@@ -49,5 +49,8 @@ PWA, mobile first, інтерфейс англійською та українс
 - [_nav/](./_nav/) — навігатор сторінок (дерево — у [`_nav/tree.js`](./_nav/tree.js))
 - [research/](./research/) — дослідження
 - [research/screens/](./research/screens/) — екрани для дослідження
+- [research/screens/index.html](./research/screens/index.html) — галерея скрінів (версія для сайту: https://allagrinina88.github.io/ahead/research/screens/)
 - [research/notes/03-competitors.md](./research/notes/03-competitors.md) — список конкурентів для UX-аналізу (хард / софт / аспіраційні)
+- [research/notes/03-competitors.html](./research/notes/03-competitors.html) — HTML-версія 03-competitors.md для сайту: https://allagrinina88.github.io/ahead/research/notes/03-competitors.html
 - [research/notes/04-matrix.md](./research/notes/04-matrix.md) — порівняльна матриця 5 конкурентів (перший екран, «чи можу дозволити», «майбутнє», завершення задачі, мова) + три спільні патерни ринку, три відмінності, три відкриті питання до PM
+- [research/notes/04-matrix.html](./research/notes/04-matrix.html) — HTML-версія 04-matrix.md для сайту: https://allagrinina88.github.io/ahead/research/notes/04-matrix.html
