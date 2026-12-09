@@ -1,5 +1,7 @@
 # Ahead
 
+Репо: https://github.com/allagrinina88/ahead · Сайт: https://allagrinina88.github.io/ahead/
+
 **See what's ahead.** AI-powered Financial Decision Intelligence Platform.
 
 ## Що це
