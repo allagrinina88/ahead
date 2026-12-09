@@ -49,3 +49,5 @@ PWA, mobile first, інтерфейс англійською та українс
 - [_nav/](./_nav/) — навігатор сторінок (дерево — у [`_nav/tree.js`](./_nav/tree.js))
 - [research/](./research/) — дослідження
 - [research/screens/](./research/screens/) — екрани для дослідження
+- [research/notes/03-competitors.md](./research/notes/03-competitors.md) — список конкурентів для UX-аналізу (хард / софт / аспіраційні)
+- [research/notes/04-matrix.md](./research/notes/04-matrix.md) — порівняльна матриця 5 конкурентів (перший екран, «чи можу дозволити», «майбутнє», завершення задачі, мова) + три спільні патерни ринку, три відмінності, три відкриті питання до PM
