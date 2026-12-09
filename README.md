@@ -50,6 +50,8 @@ PWA, mobile first, інтерфейс англійською та українс
 - [research/](./research/) — дослідження
 - [research/screens/](./research/screens/) — екрани для дослідження
 - [research/screens/index.html](./research/screens/index.html) — галерея скрінів (версія для сайту: https://allagrinina88.github.io/ahead/research/screens/)
+- [research/research.md](./research/research.md) — зведення дослідження (кроки 03–06): матриця конкурентів, патерни ринку й відмінності, бенчмарк «Майбутнє» з механізмами для MVP, обраний UX-патерн, прогалини ринку → гіпотези; походження даних (власного акаунта — немає, усе з публічних джерел і Mobbin)
+- [research/research.html](./research/research.html) — HTML-версія research.md: одна сторінка для сайту, темна, зі скрінами й таблицями: https://allagrinina88.github.io/ahead/research/research.html
 - [research/notes/03-competitors.md](./research/notes/03-competitors.md) — список конкурентів для UX-аналізу (хард / софт / аспіраційні)
 - [research/notes/03-competitors.html](./research/notes/03-competitors.html) — HTML-версія 03-competitors.md для сайту: https://allagrinina88.github.io/ahead/research/notes/03-competitors.html
 - [research/notes/04-matrix.md](./research/notes/04-matrix.md) — порівняльна матриця 5 конкурентів (перший екран, «чи можу дозволити», «майбутнє», завершення задачі, мова) + три спільні патерни ринку, три відмінності, три відкриті питання до PM

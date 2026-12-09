@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · зведення — Ahead</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Ahead — зведення дослідження: конкуренти, бенчмарк виміру «Майбутнє», обраний UX-патерн і прогалини ринку з гіпотезами.">
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root {
+      --bg: #0f1114;
+      --surface: #171a1f;
+      --surface-2: #1e2228;
+      --fg: #e7e9ec;
+      --muted: #a4acb6;
+      --border: #2c3139;
+      --accent: #8fc2ff;
+      --accent-soft: rgba(143, 194, 255, .12);
+      --flag-fg: #f0c674;
+      --flag-bg: rgba(240, 198, 116, .10);
+      --flag-border: rgba(240, 198, 116, .35);
+      --focus: #ffffff;
+      --radius: 10px;
+      --measure: 70ch;
+    }
+    /* Навігатор репо на цій сторінці завжди темний, як і сама сторінка (nav.css не змінюється). */
+    html:root {
+      --rn-bg: #171a1f;
+      --rn-fg: #e7e9ec;
+      --rn-muted: #a4acb6;
+      --rn-border: #2c3139;
+      --rn-hover: #23272e;
+      --rn-current-bg: #2c323b;
+      --rn-focus: #8fc2ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 96px;
+      overflow-wrap: break-word;
+    }
+    [id] { scroll-margin-top: 68px; }
+    @media (min-width: 900px) {
+      main { padding: 48px 40px 128px; }
+      [id] { scroll-margin-top: 72px; }
+    }
+
+    h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; }
+    h1 { font-size: 1.875rem; margin: 0 0 12px; }
+    h2 { font-size: 1.5rem; margin: 0 0 20px; }
+    h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .35em; }
+    h3 { font-size: 1.125rem; margin: 40px 0 12px; }
+    p, li, blockquote, .prose { max-width: var(--measure); }
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 1.3em; margin: 0 0 16px; }
+    li { margin: 0 0 10px; }
+    li > ul { margin-top: 8px; }
+    strong { color: #ffffff; font-weight: 650; }
+    em { color: var(--fg); }
+    code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+    a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Мітка джерела біля факту */
+    a.src {
+      display: inline-block;
+      font-size: .8125rem;
+      line-height: 1.3;
+      padding: 1px 7px;
+      margin: 0 1px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: 1px;
+    }
+    a.src:hover { border-color: var(--accent); }
+    /* «Дані не підтверджені», «доступ обмежений», «гіпотеза» */
+    .flag {
+      display: inline-block;
+      font-size: .8125rem;
+      line-height: 1.3;
+      padding: 1px 7px;
+      border: 1px solid var(--flag-border);
+      border-radius: 4px;
+      background: var(--flag-bg);
+      color: var(--flag-fg);
+      white-space: nowrap;
+      vertical-align: 1px;
+    }
+    .muted { color: var(--muted); }
+
+    /* Шапка */
+    .page-head { padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 0; }
+    .eyebrow { margin: 0 0 8px; font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; color: var(--muted); font-size: .9375rem; }
+    .meta strong { color: var(--fg); }
+    .sources-list { margin-bottom: 14px; }
+    .sources-list li { margin-bottom: 4px; }
+
+    /* Якорі по секціях */
+    .toc {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px;
+      padding: 10px 16px;
+      z-index: 10;
+    }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--fg);
+      text-decoration: none;
+      font-size: .9375rem;
+      font-weight: 550;
+    }
+    .toc a span { color: var(--accent); margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .toc a:hover { background: var(--surface-2); }
+    @media (min-width: 900px) {
+      .toc { position: sticky; top: 0; margin: 0 -40px; padding: 8px 40px; }
+    }
+
+    section { padding-top: 56px; }
+    section + section { border-top: 1px solid var(--border); margin-top: 56px; }
+    .origin { padding-top: 40px; }
+
+    .callout {
+      max-width: var(--measure);
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.warn { border-left-color: var(--flag-fg); }
+    blockquote {
+      margin: 0 0 16px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+
+    /* Таблиці */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table { border-collapse: collapse; width: 100%; font-size: .9375rem; line-height: 1.5; }
+    caption { text-align: left; padding: 12px 14px 4px; color: var(--muted); font-size: .8125rem; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    tr:last-child > th, tr:last-child > td { border-bottom: 0; }
+    thead th { font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+    tbody th { font-weight: 600; color: #ffffff; }
+    td + td, th + td, th + th { border-left: 1px solid var(--border); }
+    .t-matrix { min-width: 1040px; }
+    .t-matrix tbody th { width: 150px; }
+    .t-origin { min-width: 860px; }
+    .t-bench { min-width: 720px; }
+    .t-bench td.n { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .t-bench .sum { font-weight: 700; color: #ffffff; }
+    .t-bench tr.ref td, .t-bench tr.ref th { font-style: italic; color: var(--muted); }
+    .t-gaps { min-width: 900px; }
+    .t-gaps tbody th { white-space: nowrap; color: var(--accent); }
+    .t-gaps td:nth-child(2) { width: 26%; }
+    .t-gaps td:nth-child(4) { width: 20%; }
+    .table-note { font-size: .9375rem; color: var(--muted); }
+    .scroll-hint { font-size: .8125rem; color: var(--muted); margin: 0 0 8px; }
+    @media (min-width: 1280px) { .scroll-hint.hide-wide { display: none; } }
+
+    /* Нумеровані блоки: патерни, відмінності, механізми */
+    .cards { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; counter-reset: card; }
+    .cards > li {
+      counter-increment: card;
+      max-width: none;
+      margin: 0;
+      padding: 16px 18px 16px 52px;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cards > li::before {
+      content: counter(card);
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .8125rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .cards > li > * { max-width: var(--measure); }
+    .cards .for-ahead { display: block; margin-top: 8px; color: var(--muted); }
+    .cards .for-ahead em { color: var(--fg); font-style: normal; font-weight: 600; }
+    .cards ul { margin: 8px 0 0; }
+    .cards ul li { margin-bottom: 8px; }
+    .cards ul li:last-child { margin-bottom: 0; }
+
+    .criteria { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px; max-width: none; }
+    .criteria li { margin: 0; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: .9375rem; max-width: none; }
+    .criteria b { color: var(--accent); margin-right: 4px; }
+
+    .unconfirmed {
+      margin: 24px 0 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--flag-border);
+      border-radius: var(--radius);
+      background: var(--flag-bg);
+    }
+    .unconfirmed h3 { margin: 0 0 10px; font-size: 1rem; color: var(--flag-fg); }
+    .unconfirmed ul { margin: 0; }
+    .unconfirmed li { margin-bottom: 6px; }
+    .unconfirmed li:last-child { margin-bottom: 0; }
+
+    /* Скріни */
+    .shots-title { margin-top: 32px; }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 16px 12px;
+      margin: 0 0 8px;
+    }
+    .shots figure { margin: 0; min-width: 0; }
+    .shots .wide { grid-column: span 2; }
+    .shots a.shot {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .shots a.shot:hover { border-color: var(--accent); }
+    .shots img { display: block; width: 100%; max-width: 100%; height: auto; }
+    .shots figcaption { margin-top: 8px; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
+    .shots figcaption b { color: var(--fg); font-weight: 600; }
+    .shots figcaption .tag { color: var(--accent); }
+
+    footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
+  </style>
+</head>
+<body>
+<main>
+
+  <header class="page-head">
+    <p class="eyebrow">Ahead · дослідження, кроки 03–06</p>
+    <h1>Research · зведення</h1>
+    <p class="meta">
+      <span><strong>Дата:</strong> 2026-12-09</span>
+      <span>Усі факти перевірені цього дня в межах кроків 03–06</span>
+    </p>
+    <p><strong>Що це:</strong> стисле зведення дослідження конкурентів і UX-патернів для продукту Ahead (<a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">бриф CLAUDE.md</a>). З нього беруть персони, sitemap і референси концепту. Тут лише суть. Деталі, цитати й повні таблиці лежать у першоджерелах:</p>
+    <ul class="sources-list">
+      <li><a href="notes/03-competitors.html">03-competitors</a>: 14 конкурентів у 3 групах (ХАРД / СОФТ / АСПІРАЦІЙНІ);</li>
+      <li><a href="notes/04-matrix.html">04-matrix</a>: матриця 5 конкурентів, патерни ринку, відмінності, питання до PM;</li>
+      <li><a href="notes/05-benchmark.html">05-benchmark</a>: бенчмарк виміру «Майбутнє», 8 критеріїв, оцінки, механізми для MVP;</li>
+      <li><a href="notes/06-patterns.html">06-patterns</a>: ключова задача, 5 патернів, рекомендація;</li>
+      <li><a href="screens/index.html">screens/</a>: 20 скрінів публічних сторінок, <a href="screens/index.html">галерея</a>.</li>
+    </ul>
+    <p class="muted">Нових фактів, пошуку чи скрінів у цьому файлі немає. Де джерела немає, написано <span class="flag">дані не підтверджені</span>.</p>
+    <p class="muted">Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/research.md">research.md на GitHub</a></p>
+  </header>
+
+  <nav class="toc" aria-label="Розділи сторінки">
+    <ul>
+      <li><a href="#competitors"><span>1</span>Конкуренти</a></li>
+      <li><a href="#benchmark"><span>2</span>Бенчмарк</a></li>
+      <li><a href="#patterns"><span>3</span>Патерни</a></li>
+      <li><a href="#conclusions"><span>4</span>Висновки</a></li>
+      <li><a href="#origin" class="muted">Походження даних</a></li>
+    </ul>
+  </nav>
+
+  <!-- ПОХОДЖЕННЯ ДАНИХ -->
+  <div class="origin">
+    <h3 id="origin" style="margin-top:0">Походження даних</h3>
+    <div class="callout">
+      <p><strong>З власного акаунта користувачки: нічого.</strong> Теки <code>research/screens/own/</code> немає, скрінів власного акаунта не було (<a href="notes/04-matrix.html">04-matrix</a>, шапка). У кабінети за логіном не заходили й не реєструвались. Усе нижче взято з публічних джерел.</p>
+    </div>
+    <p class="scroll-hint hide-wide">Таблиця прокручується горизонтально.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Типи джерел і мітки в тексті">
+      <table class="t-origin">
+        <thead>
+          <tr><th scope="col">Тип джерела</th><th scope="col">Що звідти</th><th scope="col">Приклади</th><th scope="col">Мітка в тексті</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Публічні сторінки: лендінги, feature-сторінки, pricing, help center, блоги</th>
+            <td>Мокапи екранів, описи функцій, ціни, горизонти прогнозу, дисклеймери</td>
+            <td><a href="https://my.pocketsmith.com/plans">PocketSmith pricing</a>, <a href="https://useorigin.com/products/forecasting">Origin Forecasting</a>, <a href="https://monzo.com/blog/balance-in-trends">Monzo блог</a>; скріни в <a href="screens/index.html">screens/</a></td>
+            <td>«скрін» (знято з публічної сторінки), «публ.»</td>
+          </tr>
+          <tr>
+            <th scope="row">App Store</th>
+            <td>Мова інтерфейсу, рейтинги, відгуки, ціна Cleo Pro</td>
+            <td><a href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">Cleo, App Store UK</a>, <a href="https://apps.apple.com/ua/app/monobank/id1287005205">monobank, App Store UA</a></td>
+            <td>«App Store»</td>
+          </tr>
+          <tr>
+            <th scope="row">Mobbin</th>
+            <td>Екрани застосунків, які видно лише після входу. Це публічна бібліотека екранів чужих застосунків, а не акаунт користувачки. Переважно US-версії</td>
+            <td><a href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Cleo home</a>, <a href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Wealthfront home</a>, <a href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Monzo Trends → Target</a></td>
+            <td>«Mobbin»</td>
+          </tr>
+          <tr>
+            <th scope="row">Публічні калькулятори, пройдені без акаунта з умовними даними</th>
+            <td>Як виглядає результат або перший крок</td>
+            <td>Wise: сума £1,000 (<a href="screens/wise-send-money-calculator-390.png">скрін</a>); MoneyHelper Baby costs: лише перший крок (<a href="screens/moneyhelper-baby-costs-wizard-step1-390.png">скрін</a>)</td>
+            <td>«скрін», «публ.»</td>
+          </tr>
+          <tr>
+            <th scope="row">Сторонні статті й медіа</th>
+            <td>Кроки там, де офіційної інструкції немає; дати запусків</td>
+            <td><a href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">rates.fm про «Статистику» monobank</a>, <a href="https://forbes.ua/news/fractal-zapustila-zastosunok-finerdai-dlia-obliku-osobistix-finansiv-18092026-42179">Forbes Україна про finerd.ai</a></td>
+            <td>«стороння стаття»</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1. КОНКУРЕНТИ -->
+  <section aria-labelledby="competitors">
+    <h2 id="competitors"><span class="num">1</span>Конкуренти</h2>
+
+    <p><strong>Відбір (03).</strong> 14 кандидатів у трьох групах: <strong>ХАРД</strong> (Emma, Snoop, Cleo, finerd.ai, PocketSmith), <strong>СОФТ</strong> (Monzo, Revolut, monobank, Numbeo, MoneyHelper), <strong>АСПІРАЦІЙНІ</strong> (Monarch, Origin, ProjectionLab, Boldin). Критерії груп, причини й відкинуті кандидати (Moneyhub, Money Dashboard, Yolt, YNAB, Copilot Money й інші) див. у <a href="notes/03-competitors.html">03-competitors</a>. У матрицю 04 взяли п'ятьох: по одному-двоє з кожної групи.</p>
+    <p><strong>Через яку задачу дивимось:</strong> «Чи можу я собі це дозволити?» і «Що буде з моїми фінансами, якщо…» (<a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md §2</a>).</p>
+
+    <h3 id="matrix">Матриця <span class="muted" style="font-weight:400">(стиснуто з <a href="notes/04-matrix.html">04-matrix</a>)</span></h3>
+    <p class="scroll-hint">Таблиця прокручується горизонтально.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Матриця 5 конкурентів, прокручується горизонтально">
+      <table class="t-matrix">
+        <thead>
+          <tr>
+            <th scope="col">Вісь</th>
+            <th scope="col">PocketSmith (ХАРД)</th>
+            <th scope="col">Cleo (ХАРД)</th>
+            <th scope="col">Monzo (СОФТ)</th>
+            <th scope="col">monobank (СОФТ)</th>
+            <th scope="col">Origin (АСПІРАЦІЙНІ)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Перший екран</th>
+            <td>Видно лише лендінг: hero з донатом витрат «£7,690.76 this month» <a class="src" href="screens/pocketsmith-landing-390.png">скрін</a>. Home після входу: <span class="flag">дані не підтверджені</span> (<span class="flag">доступ обмежений</span>). Help описує Dashboard з віджетами <a class="src" href="https://learn.pocketsmith.com/article/1485-the-customizable-dashboard-widgets">публ.</a></td>
+            <td>Home у застосунку (US): таб Chat, стрічка карток «Can you afford that thing?», «Upcoming bills», поле чату <a class="src" href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>. UK-лендінг 2026 з мокапом чату «Ask me anything…» <a class="src" href="screens/cleo-uk-landing-390.png">скрін</a></td>
+            <td>Баланс, Activity, Pots; таббар Home / Trends / Extra / Payments / Help <a class="src" href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a></td>
+            <td>Лендінг з мокапом home: баланс «72 356 ₴», операції, іконка «Статистики» <a class="src" href="screens/monobank-landing-390.png">скрін</a>. Сам застосунок: <span class="flag">доступ обмежений</span></td>
+            <td>Net worth з періодами 1W…ALL, «Spent this month» <a class="src" href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a>. На лендінгу hero «Forecast your future» з полем питання <a class="src" href="screens/origin-forecasting-hero-390.png">скрін</a></td>
+          </tr>
+          <tr>
+            <th scope="row">2. «Чи можу дозволити / що далі»: кроки</th>
+            <td>Бюджети й платежі в календар → прогнозний баланс на дату → secondary scenario через Manage → Add scenario <a class="src" href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">публ.</a> <a class="src" href="screens/pocketsmith-forecast-graph-1440.png">скрін</a>. Екран сценаріїв: <span class="flag">доступ обмежений</span></td>
+            <td>Тап на картку → чат питає суму → відповідь від балансу й денних витрат <a class="src" href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>. Горизонт: дні або місяць. У UK-версії: <span class="flag">дані не підтверджені</span></td>
+            <td>Trends → Balance: «£600 − £150 = £450 left to spend» <a class="src" href="https://monzo.com/blog/balance-in-trends">публ.</a> <a class="src" href="screens/monzo-blog-balance-in-trends-390.png">скрін</a>; Targets «Your average monthly spending is £1,373» з «Doesn't look right?» <a class="src" href="https://mobbin.com/screens/e0ee1ad7-d20c-4667-89d4-0fc184537e39">Mobbin</a></td>
+            <td>Флоу немає. «Статистика» показує минулі періоди <a class="src" href="https://rates.fm/ua-uk/banks/monobank-statistika-ta-analitika/">стороння стаття</a>. Екран: <span class="flag">доступ обмежений</span></td>
+            <td>Питання «Can I buy a house next year?» → текстова відповідь → таблиця «Key forecast changes» Baseline → Changed <a class="src" href="screens/origin-forecasting-questions-to-plans-1440.png">скрін</a> → milestones <a class="src" href="screens/origin-forecasting-milestones-390.png">скрін</a></td>
+          </tr>
+          <tr>
+            <th scope="row">3. «Майбутнє»: чи видно одразу</th>
+            <td><strong>Частково.</strong> Прогноз «up to 60 years» <a class="src" href="screens/pocketsmith-forecast-feature-390.png">скрін</a>, горизонт за тарифом (Free 6 міс. … Fortune 60 р.) <a class="src" href="https://my.pocketsmith.com/plans">публ.</a>. Живе в Calendar. Чи є на Dashboard: <span class="flag">дані не підтверджені</span></td>
+            <td><strong>Частково.</strong> На home лише «Upcoming bills» і «Can you afford…»; Budget: «$1,274.87 until $1,463» до кінця місяця <a class="src" href="https://mobbin.com/flows/96881008-320d-4c75-9853-be143e66602c?tab=screens">Mobbin: флоу</a></td>
+            <td><strong>Ні.</strong> На home минуле; «left to spend» лише в Trends, до зарплати <a class="src" href="https://monzo.com/blog/balance-in-trends">публ.</a></td>
+            <td><strong>Ні.</strong> Вперед дивиться лише прогрес Банки до цілі <a class="src" href="screens/monobank-banka-390.png">скрін</a></td>
+            <td><strong>Частково.</strong> Майбутнє на першому екрані лише лендінгу <a class="src" href="screens/origin-forecasting-hero-390.png">скрін</a>. У застосунку AI-план схований в Advice → «Plan with AI» <a class="src" href="https://mobbin.com/screens/832fce28-45ca-4574-902f-bbd9b3869fb4">Mobbin</a></td>
+          </tr>
+          <tr>
+            <th scope="row">4. Як задача завершується</th>
+            <td>Число й колір балансу на дату; сценарій зберігається <a class="src" href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">публ.</a>. Дисклеймера на feature-сторінці немає <a class="src" href="screens/pocketsmith-forecast-feature-390.png">скрін</a></td>
+            <td>Вердикт «You're good for $20.00» і кнопка «Set income»; дисклеймера немає <a class="src" href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>. Тон місцями з осудом (Roast mode) <a class="src" href="https://mobbin.com/screens/f3ed9a16-b926-45d9-b6fc-eecda7f863b5">Mobbin</a></td>
+            <td>«£X left to spend» → Target «£800… Good luck!» <a class="src" href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>; «an estimate… based on any upcoming payments» <a class="src" href="https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web">публ.</a></td>
+            <td>Відповіді немає; найближча дія — створити Банку <a class="src" href="screens/monobank-banka-390.png">скрін</a> <a class="src" href="https://monobank.ua/banka">публ.</a></td>
+            <td>Відповідь, таблиця «було / стало», рекомендації; дисклеймер «not guarantees… not a substitute for personalized advice» у FAQ <a class="src" href="https://useorigin.com/products/forecasting">публ.</a></td>
+          </tr>
+          <tr>
+            <th scope="row">5. Мова</th>
+            <td>Лише EN <a class="src" href="https://learn.pocketsmith.com/other/6a6X8SseDAzhPYAS7TAoGD/using-pocketsmith-in-different-languages/6a6X8SseDDfrALCSMyX4hw">публ.</a> <a class="src" href="https://apps.apple.com/gb/app/pocketsmith-sidekick/id1159515083">App Store</a></td>
+            <td>Лише EN <a class="src" href="https://apps.apple.com/gb/app/cleo-ai-manage-your-money/id1447274646">App Store</a></td>
+            <td>EN, IT, ES <a class="src" href="https://apps.apple.com/gb/app/monzo-bank-mobile-banking/id1052238659">App Store</a></td>
+            <td><strong>UK + EN</strong> <a class="src" href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store</a></td>
+            <td>Лише EN, US-лістинг <a class="src" href="https://apps.apple.com/us/app/origin-ai-budget-and-track/id1637693312">App Store</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Рейтинги, ціни, горизонти й відгуки App Store з джерелами див. у <a href="notes/04-matrix.html">04-matrix → «Цифри з джерелами»</a>.</p>
+
+    <h3 class="shots-title" id="matrix-shots">Скріни до матриці</h3>
+    <p class="muted">Знято з публічних сторінок. Клік відкриває повний розмір. Екрани Mobbin — лише посиланнями в таблиці.</p>
+    <div class="shots">
+      <figure>
+        <a class="shot" href="screens/pocketsmith-landing-390.png"><img src="screens/pocketsmith-landing-390.png" width="390" height="844" loading="lazy" alt="PocketSmith, мобільний лендінг: донат витрат із сумою £7,690.76 this month і заголовок Manage your money like a household CFO"></a>
+        <figcaption><b>PocketSmith</b> · лендінг, hero з донатом витрат · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/pocketsmith-forecast-feature-390.png"><img src="screens/pocketsmith-forecast-feature-390.png" width="390" height="844" loading="lazy" alt="PocketSmith, мобільна feature-сторінка: пункт Daily cashflow projections, прогноз up to 60 years in the future, без дисклеймера"></a>
+        <figcaption><b>PocketSmith</b> · прогноз «up to 60 years», дисклеймера немає · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="shot" href="screens/pocketsmith-forecast-graph-1440.png"><img src="screens/pocketsmith-forecast-graph-1440.png" width="1440" height="900" loading="lazy" alt="PocketSmith, desktop feature-сторінка: графік балансу All accounts з підказкою Forecast на дату"></a>
+        <figcaption><b>PocketSmith</b> · графік прогнозу балансу на feature-сторінці · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/cleo-uk-landing-390.png"><img src="screens/cleo-uk-landing-390.png" width="390" height="844" loading="lazy" alt="Cleo, UK-лендінг 2026: мокап телефона з чатом і полем Ask me anything"></a>
+        <figcaption><b>Cleo</b> · UK-лендінг 2026, мокап чату «Ask me anything…» · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/monzo-blog-balance-in-trends-390.png"><img src="screens/monzo-blog-balance-in-trends-390.png" width="390" height="844" loading="lazy" alt="Monzo, блог від 16 серпня 2022: анонс функції balance in Trends"></a>
+        <figcaption><b>Monzo</b> · блог про balance in Trends · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/monobank-landing-390.png"><img src="screens/monobank-landing-390.png" width="390" height="844" loading="lazy" alt="monobank, мобільний лендінг: мокап home з балансом 72 356 гривень, операціями та іконкою Статистики"></a>
+        <figcaption><b>monobank</b> · лендінг, мокап home з балансом · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/monobank-banka-390.png"><img src="screens/monobank-banka-390.png" width="390" height="844" loading="lazy" alt="monobank, сторінка Банки: інструмент для накопичень і зборів, кнопка Створити Банку"></a>
+        <figcaption><b>monobank</b> · Банка — інструмент накопичень · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/origin-forecasting-hero-390.png"><img src="screens/origin-forecasting-hero-390.png" width="390" height="844" loading="lazy" alt="Origin Forecasting, мобільний лендінг: заголовок Forecast your future і поле для питання"></a>
+        <figcaption><b>Origin</b> · hero «Forecast your future» з полем питання · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/origin-forecasting-milestones-390.png"><img src="screens/origin-forecasting-milestones-390.png" width="390" height="844" loading="lazy" alt="Origin Forecasting, мобільний лендінг: блок Plan for life's moments з картками milestones"></a>
+        <figcaption><b>Origin</b> · milestones «Plan for life's moments» · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="shot" href="screens/origin-forecasting-questions-to-plans-1440.png"><img src="screens/origin-forecasting-questions-to-plans-1440.png" width="1440" height="900" loading="lazy" alt="Origin Forecasting, desktop: питання Can I buy a house next year, текстова відповідь і таблиця Key forecast changes з колонками Baseline і Changed"></a>
+        <figcaption><b>Origin</b> · питання → відповідь → «Key forecast changes» Baseline → Changed · <span class="tag">публ.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 id="market-patterns">Три спільні патерни ринку</h3>
+    <ol class="cards">
+      <li id="p1">
+        <p><strong>Перший екран дивиться в минуле, а майбутнє сховане на другому рівні (4 з 5).</strong> Monzo <a class="src" href="https://mobbin.com/screens/f8295bc6-41ee-463f-987c-4cec448c6fea">Mobbin</a>, monobank <a class="src" href="screens/monobank-landing-390.png">скрін</a>, Origin <a class="src" href="https://mobbin.com/screens/09711712-6da5-4322-8ea9-fc276c1e8987">Mobbin</a>, PocketSmith <a class="src" href="https://learn.pocketsmith.com/article/1246-using-the-calendar-and-forecast-graph">публ.</a>.
+        <span class="for-ahead"><em>Для Ahead:</em> прогноз на першому екрані — вільна ніша.</span></p>
+      </li>
+      <li id="p2">
+        <p><strong>«Чи можу дозволити» = поточний баланс мінус заплановане.</strong> Monzo «£450 left to spend» <a class="src" href="https://monzo.com/blog/balance-in-trends">публ.</a>, Cleo «You're good for $20.00» <a class="src" href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>, PocketSmith Safe balance <a class="src" href="https://learn.pocketsmith.com/article/55-safe-balance-what-it-does-and-how-it-works">публ.</a>. Наслідки на роки рахує лише Origin <a class="src" href="screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>.
+        <span class="for-ahead"><em>Для Ahead:</em> спершу коротка відповідь «так / ні на цей місяць», під нею наслідок на 3–24 міс.</span></p>
+      </li>
+      <li id="p3">
+        <p><strong>Відповідь закінчується ціллю, лімітом або налаштуванням, а не порівнянням варіантів і не прозорими припущеннями.</strong> Monzo Target <a class="src" href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>, monobank Банка <a class="src" href="screens/monobank-banka-390.png">скрін</a>, Cleo «Set income» <a class="src" href="https://mobbin.com/flows/a09b9e45-7fa7-4db2-b0b8-d7f4f1ff4ee8?tab=screens">Mobbin: флоу</a>, PocketSmith без дисклеймера <a class="src" href="screens/pocketsmith-forecast-feature-390.png">скрін</a>. Дисклеймер і припущення є лише в Origin <a class="src" href="https://useorigin.com/products/forecasting">публ.</a>.
+        <span class="for-ahead"><em>Для Ahead:</em> кожен флоу завершується «було / стало», блоком «припущення · джерела · дата» і дисклеймером, а вже потім дією.</span></p>
+      </li>
+    </ol>
+
+    <h3 id="differences">Три відмінності</h3>
+    <ol class="cards">
+      <li id="d1">
+        <p><strong>Горизонт «майбутнього»: від нуля до 60 років.</strong> monobank: прогнозу немає <a class="src" href="screens/monobank-banka-390.png">скрін</a>. Monzo і Cleo: до зарплати або кінця місяця <a class="src" href="https://monzo.com/blog/balance-in-trends">публ.</a> <a class="src" href="https://mobbin.com/flows/96881008-320d-4c75-9853-be143e66602c?tab=screens">Mobbin: флоу</a>. PocketSmith: роки за тарифом <a class="src" href="https://my.pocketsmith.com/plans">публ.</a>. Origin: net worth і пенсія через milestones, горизонт у роках — <span class="flag">дані не підтверджені</span> <a class="src" href="https://useorigin.com/products/forecasting">публ.</a>.
+        <span class="for-ahead"><em>Для Ahead:</em> 3–24 міс. лежать між «до зарплати» і «до пенсії», тож горизонт треба назвати й пояснити.</span></p>
+      </li>
+      <li id="d2">
+        <p><strong>Вхід у «а що якщо»: розмова чи налаштування екранів.</strong> Чат: Cleo <a class="src" href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>, Origin <a class="src" href="screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>. Екрани: PocketSmith Manage → Add scenario <a class="src" href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">публ.</a>, Monzo Trends <a class="src" href="https://mobbin.com/screens/da1002f2-1a0b-49f2-acef-69f838ae1b53">Mobbin</a>. У monobank сценаріїв немає.
+        <span class="for-ahead"><em>Для Ahead:</em> Generative UI поєднує обидва підходи: питання в чаті, відповідь як екран зі слайдерами.</span></p>
+      </li>
+      <li id="d3">
+        <p><strong>Мова й ринок: локалізований лише один із п'яти.</strong> Українська є тільки в monobank, який не прогнозує <a class="src" href="https://apps.apple.com/ua/app/monobank/id1287005205">App Store</a>. PocketSmith, Cleo, Origin мають лише EN, Monzo — EN / IT / ES (посилання в <a href="#matrix">матриці, рядок 5</a>).
+        <span class="for-ahead"><em>Для Ahead:</em> EN + UK з прогнозом і порівнянням UK / Україна / Іспанія не закриває ніхто з п'яти.</span></p>
+      </li>
+    </ol>
+
+    <div class="unconfirmed">
+      <h3>Не підтверджено / доступ обмежений (03–04)</h3>
+      <ul>
+        <li><strong>PocketSmith:</strong> екран після входу, прогноз на Dashboard, UI сценаріїв — <span class="flag">доступ обмежений</span>.</li>
+        <li><strong>Cleo:</strong> чи є «Can you afford that thing?» в UK-версії 2026 (Mobbin показує US); UK-ціни на сайті — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>Monzo:</strong> максимальний горизонт Balance; чинні ціни Plus / Premium (джерело — блог 2022) — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>monobank:</strong> особиста «Статистика» — <span class="flag">доступ обмежений</span>; кроки взято зі сторонньої статті; у Mobbin екранів немає.</li>
+        <li><strong>Origin:</strong> екран Forecasting у застосунку — <span class="flag">доступ обмежений</span>; ціна membership, горизонт у роках, доступність у UK — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>З 03:</strong> ціни Emma (джерела розходяться), екрани Snoop Future You (бачили лише описи), ціна й глибина прогнозів finerd.ai, підтримка банків UK у Monarch, тири й ціни Boldin — <span class="flag">дані не підтверджені</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. БЕНЧМАРК -->
+  <section aria-labelledby="benchmark">
+    <h2 id="benchmark"><span class="num">2</span>Бенчмарк</h2>
+
+    <p><strong>Вимір — «Майбутнє»</strong> (<a href="notes/05-benchmark.html">05-benchmark</a>): людина з першого екрана не бачить, що буде з її грошима через 3–24 місяці; прогноз треба шукати на другому рівні, і там не видно, наскільки він надійний і з чого його пораховано. Вимір обрано тому, що рядок матриці «Майбутнє» найслабший (<a href="#p1">патерн 1</a>).</p>
+    <p><strong>Еталони (лише фінансові):</strong> Wealthfront, Wise, Monzo, Quicken Simplifi, Revolut. Окремо подано Origin як орієнтир із матриці 04. Monarch і ProjectionLab — <span class="flag">доступ обмежений</span>; Boldin і Snoop не перевіряли.</p>
+
+    <h3 id="criteria">Критерії (шкала 1–5) і суми балів</h3>
+    <ul class="criteria" aria-label="Критерії бенчмарку">
+      <li id="k1"><b>К1</b>майбутнє на першому екрані</li>
+      <li><b>К2</b>одна головна відповідь</li>
+      <li><b>К3</b>горизонт і дата</li>
+      <li id="k4"><b>К4</b>видно невизначеність</li>
+      <li id="k5"><b>К5</b>видно, з чого зроблено прогноз</li>
+      <li><b>К6</b>«зараз → потім» в одному погляді</li>
+      <li id="k7"><b>К7</b>«а що якщо» з прогнозу</li>
+      <li><b>К8</b>зрозуміло нефахівцю, спокійно</li>
+    </ul>
+    <p class="table-note">Опис кожного рівня див. у <a href="notes/05-benchmark.html">05-benchmark, розділ 1</a>.</p>
+
+    <p class="scroll-hint hide-wide">Таблиця прокручується горизонтально.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Бали бенчмарку за критеріями К1, К4, К5, К7 і сума з 40">
+      <table class="t-bench">
+        <thead>
+          <tr>
+            <th scope="col">Продукт</th>
+            <th scope="col">К1</th>
+            <th scope="col">К4</th>
+            <th scope="col">К5</th>
+            <th scope="col">К7</th>
+            <th scope="col">Сума / 40</th>
+            <th scope="col">Найсильніше</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wealthfront</th>
+            <td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n sum">35</td>
+            <td>Прогноз net worth на home, слайдер і «My assumptions» <a class="src" href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a> <a class="src" href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Wise</th>
+            <td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n sum">35</td>
+            <td>Явний рівень певності: «Guaranteed for 12h», «Should arrive Today - by Tuesday» <a class="src" href="screens/wise-send-money-calculator-390.png">скрін</a> <a class="src" href="https://mobbin.com/screens/370316cc-c8c1-4555-9d6f-22be23213dae">Mobbin</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Monzo</th>
+            <td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n sum">32</td>
+            <td>Факт і прогноз на одному графіку, «Updated just now» <a class="src" href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Quicken Simplifi</th>
+            <td class="n">4</td><td class="n">1</td><td class="n">4</td><td class="n">3</td><td class="n sum">30</td>
+            <td>Залишок на дату й баланс після кожного платежу <a class="src" href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Revolut</th>
+            <td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n sum">20</td>
+            <td>Лише статус «On track» <a class="src" href="https://mobbin.com/screens/df7b1aab-511c-4959-9238-7ec8da733902">Mobbin</a></td>
+          </tr>
+          <tr class="ref">
+            <th scope="row">Origin (орієнтир з 04)</th>
+            <td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">25</td>
+            <td>«% Success 84% → 75%» <a class="src" href="screens/origin-forecasting-questions-to-plans-1440.png">скрін</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Повна таблиця з усіма 8 критеріями й джерелом біля кожного бала — у <a href="notes/05-benchmark.html">05-benchmark, розділ 3</a>.</p>
+
+    <p><strong>Слабини еталонів.</strong> <strong>К4:</strong> жоден прогноз балансу чи net worth (Wealthfront, Simplifi, Monzo, Revolut) не показує діапазону чи ймовірності поруч із числом; добре закриває тему лише Wise, і то для переказу. <strong>К1:</strong> прогноз на home винесли лише Wealthfront (повністю) і Simplifi (карткою).</p>
+
+    <h3 id="mechanisms">Топ-3 механізми для MVP</h3>
+    <ol class="cards">
+      <li id="m1">
+        <p><strong>Прогнозне число з горизонтом на home і графік «факт → сьогодні → прогноз».</strong></p>
+        <ul>
+          <li><em>Звідки:</em> Wealthfront «$8,000 projected net worth in 10 years», вісь «Today · 2031 · 2036» <a class="src" href="https://mobbin.com/screens/541113c6-dfa4-4b54-8713-7faccedd899a">Mobbin</a>; Monzo, факт до сьогодні і пунктир далі <a class="src" href="https://mobbin.com/screens/b133d628-fd50-4d2f-8f6c-75739d474379">Mobbin</a>.</li>
+          <li><em>Чому працює для нас:</em> закриває <a href="#p1">патерн ринку 1</a> і слабину <a href="#k1">К1</a>, а саме майбутнє на першому екрані і є ключовою відмінністю Ahead (<a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md §1</a>).</li>
+          <li><em>Як в Ahead:</em> «Projected balance on &lt;дата&gt;» з ключа перекладу, перемикач 3 / 6 / 12 / 24 міс., 12 місяців з виписок суцільною лінією, маркер «сьогодні», прогноз пунктиром, дата останньої виписки замість «Updated just now», дисклеймер.</li>
+        </ul>
+      </li>
+      <li id="m2">
+        <p><strong>Список майбутніх платежів, де біля кожного стоїть прогнозний баланс після нього.</strong></p>
+        <ul>
+          <li><em>Звідки:</em> Quicken Simplifi, «Walmart On Jan 3 · $120.00 · $3,971.00» <a class="src" href="https://mobbin.com/screens/7bb55ca0-a5c5-4002-86f7-67a3f990d02d">Mobbin</a>.</li>
+          <li><em>Чому працює для нас:</em> закриває <a href="#k5">К5</a>: видно, з чого складається прогноз, без окремого help.</li>
+          <li><em>Як в Ahead:</em> блок «З чого складається прогноз» з регулярними платежами й доходами, які знайшов AI. У кожному рядку сума в оригінальній і базовій валюті (курс ECB / НБУ з датою) і баланс після платежу. Рядок можна виправити або вимкнути (бриф §8).</li>
+        </ul>
+      </li>
+      <li id="m3">
+        <p><strong>Слайдер «а що якщо» і рядок «Мої припущення» на екрані прогнозу.</strong></p>
+        <ul>
+          <li><em>Звідки:</em> Wealthfront «My planned savings $4,950/mo», «My assumptions…», «Methodology» <a class="src" href="https://mobbin.com/screens/ab214786-3b61-4872-aa73-b23933af6399">Mobbin</a> <a class="src" href="https://mobbin.com/screens/1c6679ed-baf3-4b41-8bad-d3ec9e08ff34">Mobbin</a>.</li>
+          <li><em>Чому працює для нас:</em> закриває <a href="#k7">К7</a> і вимогу прозорості (бриф §15).</li>
+          <li><em>Як в Ahead:</em> 2–3 слайдери (дохід, нова регулярна витрата, «переїзд з місяця N»), кнопка «Скинути». «Мої припущення» показують податкову модель, інфляцію, курс і вартість життя, кожне з джерелом і датою. Чого немає, позначаємо «немає даних». Слайдери доступні з клавіатури, мають підпис для screen reader і тач-ціль ≥ 44 px.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 id="mechanism-no">Механізм, що не спрацює: гарантія результату, як у Wise</h3>
+    <div class="callout warn">
+      <p>«Guaranteed for 12h» / «Rate is guaranteed» <a class="src" href="screens/wise-send-money-calculator-390.png">скрін</a> <a class="src" href="https://mobbin.com/screens/76159abd-f17c-47b8-b93e-f7c6375aa9cc">Mobbin</a>. Wise може гарантувати, бо сам проводить переказ і контролює курс. Ahead нічого не проводить (платежі поза MVP, бриф §5), а майбутні доходи, витрати й курси від нас не залежать. Слово «гарантовано» біля прогнозу було б неправдою і суперечило б §8 і §15. Переносимо лише принцип: явно розділяти «що відомо» (факт із виписок) і «що оцінка» (прогноз).</p>
+    </div>
+
+    <h3 class="shots-title" id="benchmark-shots">Скріни до бенчмарку</h3>
+    <div class="shots">
+      <figure>
+        <a class="shot" href="screens/wise-send-money-calculator-390.png"><img src="screens/wise-send-money-calculator-390.png" width="390" height="844" loading="lazy" alt="Wise, публічний калькулятор переказу з умовною сумою 1,000 фунтів: мітка Guaranteed for 12h, сума отримувача в євро, строк і комісія"></a>
+        <figcaption><b>Wise</b> · калькулятор, умовна сума £1,000, «Guaranteed for 12h» · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/simplifi-projected-cashflow-feature-390.png"><img src="screens/simplifi-projected-cashflow-feature-390.png" width="390" height="844" loading="lazy" alt="Quicken Simplifi, feature-сторінка Projected Cash Flow: мокап графіка з маркером Today і список майбутніх платежів"></a>
+        <figcaption><b>Quicken Simplifi</b> · мокап графіка Projected Cash Flow · <span class="tag">публ.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="screens/revolut-blog-estimated-spending-390.png"><img src="screens/revolut-blog-estimated-spending-390.png" width="390" height="844" loading="lazy" alt="Revolut, блог 2019: розділ View your estimated monthly spending"></a>
+        <figcaption><b>Revolut</b> · блог 2019, оцінка витрат до кінця місяця · <span class="tag">публ.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="unconfirmed">
+      <h3>Не підтверджено / доступ обмежений (05)</h3>
+      <ul>
+        <li><strong>Wealthfront:</strong> методологія Path лише за логіном; help про точність оновлено 10.09.2021; Mobbin — US-версія.</li>
+        <li><strong>Quicken Simplifi:</strong> живий графік бачили лише на мокапі feature-сторінки <a class="src" href="screens/simplifi-projected-cashflow-feature-390.png">скрін</a>; ціни — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>Wise:</strong> від чого залежить строк гарантії (12h для £1,000, 24h для £25,000) і частка вчасних переказів — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>Monzo:</strong> максимальний горизонт Target / Balance — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>Revolut:</strong> оцінка витрат до кінця місяця описана лише в блозі 2019 <a class="src" href="screens/revolut-blog-estimated-spending-390.png">скрін</a>, чи є вона в застосунку 2026 — <span class="flag">дані не підтверджені</span>.</li>
+        <li><strong>Monarch, ProjectionLab:</strong> <span class="flag">доступ обмежений</span>. <strong>Boldin, Snoop:</strong> не перевірено.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. ПАТЕРНИ -->
+  <section aria-labelledby="patterns">
+    <h2 id="patterns"><span class="num">3</span>Патерни</h2>
+
+    <h3 id="key-task" style="margin-top:0">Ключова задача</h3>
+    <blockquote>
+      <p>IT-спеціаліст або фрилансер, у якого рахунки у 2+ банках і дохід у кількох валютах, перед життєвим рішенням (переїзд в іншу країну, дитина, зміна чи втрата роботи) хоче на основі власних виписок побачити, що буде з його грошима через 3–24 місяці, і зрозуміти, чи може він собі це дозволити. При цьому він не хоче збирати таблиці вручну й хоче бачити, з яких припущень, джерел і дат зроблено прогноз.</p>
+    </blockquote>
+    <p class="table-note">Звідки в брифі: персона §3, питання §2, сценарії й горизонт §4, виписки §1 і §5, прозорість §8 і §15 (<a href="notes/06-patterns.html">06-patterns, розділ 0</a>).</p>
+    <p>П'ять патернів-кандидатів: (1) прогноз на home з таймлайном, (2) розмова з AI з відповіддю-карткою, (3) майстер життєвої події, (4) слайдери на графіку, (5) ручний конструктор бюджету.</p>
+
+    <h3 id="chosen">Обраний: №2. Розмова з AI, відповідь як інтерактивна картка (Generative UI)</h3>
+    <p>Людина питає своїми словами («Що буде, якщо я переїду до Іспанії в березні?»), а асистент відповідає вердиктом і карткою: графік базового й нового сценарію, «було / стало», слайдери, припущення, джерела, дата, дисклеймер, кнопка «Зберегти як сценарій». Де вже є: Origin <a class="src" href="screens/origin-forecasting-questions-to-plans-1440.png">скрін</a>, Cleo <a class="src" href="https://mobbin.com/screens/ff53c9f7-e887-403c-aa36-d0dcc5824af3">Mobbin</a>.</p>
+
+    <p><strong>Чому саме він під наш контекст:</strong></p>
+    <ol class="cards">
+      <li>
+        <p><strong>Це вже рішення брифу.</strong> <a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md §7</a>: асистент відповідає «інтерактивними компонентами в чаті — графіки, порівняння сценаріїв, слайдери „а що якщо“». Лише в цьому патерні інші можуть жити всередині відповіді (слайдери №4, порівняння A/B/C), як і пропонує <a href="#d2">відмінність 2</a>.</p>
+      </li>
+      <li>
+        <p><strong>Питання персони вільні й комбіновані.</strong> §2 формулює задачу як питання людини, §4 перелічує 11 подій плюс «персоналізовані сценарії», персона §3 думає про переїзд <strong>або</strong> дитину, а часто про обидва. Шаблонний майстер на комбінаціях ламається, а розмова уточнює лише те, чого немає у виписках.</p>
+      </li>
+      <li>
+        <p><strong>Картка закриває прозорість і метрики.</strong> §8 і §15 вимагають припущень, джерел, дати й дисклеймера, і в картки для них є фіксовані місця. Так закриваються <a href="#p3">патерн ринку 3</a> і <a href="#k4">К4</a> / <a href="#k5">К5</a>. Кнопка «Зберегти як сценарій» напряму рахує «Сценарії на користувача» (§10) і дає точку ліміту freemium «3 сценарії» (§9).</p>
+      </li>
+    </ol>
+
+    <div class="callout warn">
+      <p><strong>Ризик:</strong> порожнє поле. Тому замість чистого чату — чипи з подіями §4 (як картка Cleo) і заборона вигадувати числа: якщо даних немає, картка показує «немає даних» (§15).</p>
+    </div>
+
+    <p><strong>Другий за умовою — №1, прогноз на home з таймлайном.</strong> Підходить, коли в людини ще немає питання: перший візит після завантаження виписок (Activation, §10) і повторні візити (Retention D30); це база, від якої рахуються сценарії.</p>
+    <p><strong>Не підходить — №5, ручний конструктор бюджету й подій.</strong> Перекладає на людину роботу, яку за брифом робить AI (§1, §4), погано працює на 375 px (§11) і ставить ручну роботу між завантаженням і моделлю, тож б'є по Activation (§10); приклад — PocketSmith <a class="src" href="https://learn.pocketsmith.com/article/1248-everything-you-need-to-know-about-scenarios-in-pocketsmith">публ.</a>.</p>
+
+    <h3 class="shots-title" id="patterns-shots">Скрін до патернів</h3>
+    <div class="shots">
+      <figure>
+        <a class="shot" href="screens/moneyhelper-baby-costs-wizard-step1-390.png"><img src="screens/moneyhelper-baby-costs-wizard-step1-390.png" width="390" height="844" loading="lazy" alt="MoneyHelper Baby Costs Calculator, перший крок майстра: питання When is your baby due і вкладки кроків до Your Results"></a>
+        <figcaption><b>MoneyHelper</b> · Baby costs, лише перший крок майстра, без даних · <span class="tag">публ.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="unconfirmed">
+      <h3>Не підтверджено (06)</h3>
+      <ul>
+        <li>Перевага чату над екранами для нашої персони — <span class="flag">гіпотеза</span> на основі брифу й 04/05, а не даних: інтерв'ю й юзабіліті-тестів не було.</li>
+        <li>MoneyHelper Baby costs: переглянули лише перший крок <a class="src" href="screens/moneyhelper-baby-costs-wizard-step1-390.png">скрін</a>, екран «Your Results» не перевірено.</li>
+        <li>Origin Forecasting у застосунку й UI сценаріїв PocketSmith — <span class="flag">доступ обмежений</span>; Cleo в UK — <span class="flag">дані не підтверджені</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. ВИСНОВКИ -->
+  <section aria-labelledby="conclusions">
+    <h2 id="conclusions"><span class="num">4</span>Висновки</h2>
+
+    <p><strong>Прогалини ринку → гіпотези.</strong> Прогалина — те, чого не робить ніхто або майже ніхто з досліджених у 04–05 (5 конкурентів матриці + 5 еталонів бенчмарку). Ширший список з 03 детально не перевіряли.</p>
+    <div class="callout warn">
+      <p><strong>Це гіпотези до перевірки, а не факти.</strong> Їх треба перевірити на інтерв'ю з персоною й на прототипі. Метрики взято з <a href="https://github.com/allagrinina88/ahead/blob/main/CLAUDE.md">CLAUDE.md §10</a>; персона — головна персона MVP з §3 (28–45, IT / фриланс, 2+ банки, кілька валют, думає про переїзд або дитину).</p>
+    </div>
+
+    <p class="scroll-hint hide-wide">Таблиця прокручується горизонтально.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Прогалини ринку, гіпотези й розділи-джерела, прокручується горизонтально">
+      <table class="t-gaps">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Прогалина ринку</th><th scope="col">Гіпотеза</th><th scope="col">Звідки випливає</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Г1</th>
+            <td><strong>Майбутнє не на першому екрані.</strong> 4 з 5 конкурентів показують першим екраном минуле; серед еталонів прогноз на home мають лише Wealthfront і Simplifi</td>
+            <td>Якщо одразу після завантаження виписок показати на home прогноз балансу на 3 / 6 / 12 / 24 міс. з датою й графіком «факт → сьогодні → прогноз», то головна персона частіше доходитиме до моделі в першій сесії (<strong>Activation</strong>) і повертатиметься без нового питання (<strong>Retention D30</strong>), бо в конкурентів майбутнє треба шукати на другому рівні</td>
+            <td><a href="#p1">КОНКУРЕНТИ → патерн 1</a>; <a href="#k1">БЕНЧМАРК → К1</a>, <a href="#m1">механізм 1</a>; <a href="#chosen">ПАТЕРНИ → другий (№1)</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г2</th>
+            <td><strong>Невизначеність прогнозу ніхто не показує поруч із числом.</strong> Прогнози балансу дають одне точне число (Simplifi — до центу, PocketSmith — «accurate to the day»); діапазон чи ймовірність є лише в Origin (% Success) і, для переказу, у Wise</td>
+            <td>Якщо поруч із головним числом показувати коридор або явну різницю «факт / оцінка» (без слова «гарантовано»), то персона частіше довірятиме прогнозу настільки, щоб моделювати рішення далі (<strong>Сценарії на користувача</strong>), бо одне точне число виглядає як обіцянка. Окремої метрики довіри в §10 немає, тож довіру треба перевіряти на інтерв'ю</td>
+            <td><a href="#k4">БЕНЧМАРК → К4</a>, <a href="#mechanism-no">механізм, що не спрацює</a>; <a href="#matrix">КОНКУРЕНТИ → матриця, рядок 4</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г3</th>
+            <td><strong>Не видно, з чого зроблено прогноз.</strong> Пояснення здебільшого лежить в окремому help, FAQ чи блозі (Monzo, Revolut, Origin); у кроці від прогнозу — лише Wealthfront («My assumptions») і Simplifi (баланс після кожного платежу)</td>
+            <td>Якщо під прогнозом розгортати список знайдених AI платежів і доходів з балансом після кожного та дати виправити або вимкнути рядок, то персона виправлятиме помилки AI там, де їх бачить, і <strong>Точність AI</strong> (частка виправлених категорій) стане вимірюваною вже в першій сесії, бо зараз помилку в прогнозі ніде побачити</td>
+            <td><a href="#k5">БЕНЧМАРК → К5</a>, <a href="#m2">механізм 2</a>; <a href="#p3">КОНКУРЕНТИ → патерн 3</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г4</th>
+            <td><strong>Флоу закінчується ціллю чи лімітом, а не порівнянням «було / стало» з припущеннями й дисклеймером.</strong> Так у Monzo, monobank, Cleo, PocketSmith; лише Origin показує Baseline → Changed і дисклеймер</td>
+            <td>Якщо відповідь на «а що якщо» завершувати карткою «було / стало» + «припущення · джерела · дата» + дисклеймер + «Зберегти як сценарій», то персона частіше зберігатиме сценарії (<strong>Сценарії на користувача</strong>), бо в неї буде що порівнювати й до чого повернутися</td>
+            <td><a href="#p3">КОНКУРЕНТИ → патерн 3</a>; <a href="#chosen">ПАТЕРНИ → обраний, причина 3</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г5</th>
+            <td><strong>Середній горизонт 3–24 міс. для життєвих рішень не закриває ніхто.</strong> «Чи можу дозволити» в Monzo і Cleo рахують до зарплати або кінця місяця; PocketSmith і Origin дивляться на роки й пенсію</td>
+            <td>Якщо спершу давати коротку відповідь «так / ні на цей місяць», а одразу під нею наслідок на 3–24 міс., то персона, яка зважує переїзд чи дитину, частіше переходитиме від питання до збереженого сценарію (<strong>Сценарії на користувача</strong>), бо короткий горизонт не показує наслідків рішення, а пенсійний — занадто далекий</td>
+            <td><a href="#p2">КОНКУРЕНТИ → патерн 2</a>, <a href="#d1">відмінність 1</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г6</th>
+            <td><strong>«А що якщо» або в чаті, або в налаштуваннях, але не разом.</strong> Cleo й Origin відповідають текстом чи таблицею; PocketSmith і Monzo вимагають окремих екранів; слайдер прямо на прогнозі має лише Wealthfront</td>
+            <td>Якщо питання ставити в чаті, а відповідь отримувати карткою зі слайдерами (Generative UI), то персона пробуватиме кілька варіантів одного рішення без нової форми (<strong>Сценарії на користувача</strong>), бо зміна входу одразу перемальовує результат</td>
+            <td><a href="#d2">КОНКУРЕНТИ → відмінність 2</a>; <a href="#k7">БЕНЧМАРК → К7</a>, <a href="#m3">механізм 3</a>; <a href="#chosen">ПАТЕРНИ → обраний</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г7</th>
+            <td><strong>Немає української мови в продуктах із прогнозом.</strong> З п'яти українська є лише в monobank, який не прогнозує. finerd.ai (03) — український продукт із прогнозами, але мова його інтерфейсу й глибина прогнозів — <span class="flag">дані не підтверджені</span> (лендінг англійською)</td>
+            <td>Якщо дати прогноз і сценарії англійською та українською, то українськомовна частина персони частіше доходитиме до моделі (<strong>Activation</strong>) і повертатиметься (<strong>Retention D30</strong>), бо зараз прогноз доступний їй лише англійською</td>
+            <td><a href="#d3">КОНКУРЕНТИ → відмінність 3</a>, <a href="#matrix">матриця, рядок 5</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Г8</th>
+            <td><strong>Порівняння країн на власних даних.</strong> Порівняння UK / Україна / Іспанія разом із прогнозом не закриває ніхто з п'яти. Numbeo порівнює міста, але не на транзакціях людини (03); Origin приймає питання про переїзд («What if I want to move to NYC?»), але працює лише в US (03)</td>
+            <td>Якщо в сценарії переїзду показувати поруч UK / Україна / Іспанію з net-доходом після податків і вартістю життя, з джерелом і датою біля кожної цифри (бриф §6), то персона, яка думає про переїзд, частіше зберігатиме сценарій переїзду (<strong>Сценарії на користувача</strong>), бо зараз їй доводиться зводити Numbeo і власні виписки вручну</td>
+            <td><a href="#d3">КОНКУРЕНТИ → відмінність 3</a>; <a href="#chosen">ПАТЕРНИ → обраний</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Як перевіряти:</strong> Г1 і Г6 — порівнянням №1 і №2 на прототипі (див. «Не підтверджено (06)»); Г2, Г3, Г5 — на інтерв'ю (розуміння й довіра до прогнозу); Г4, Г7, Г8 — метриками MVP з §10 після запуску.</p>
+  </section>
+
+  <footer>
+    <p>Джерело: <a href="https://github.com/allagrinina88/ahead/blob/main/research/research.md">research.md на GitHub</a> · першоджерела: <a href="notes/03-competitors.html">03</a>, <a href="notes/04-matrix.html">04</a>, <a href="notes/05-benchmark.html">05</a>, <a href="notes/06-patterns.html">06</a>, <a href="screens/index.html">скріни</a> · <a href="#competitors">на початок</a></p>
+  </footer>
+</main>
+<script src="../_nav/nav.js" data-root="../"></script>
+</body>
+</html>

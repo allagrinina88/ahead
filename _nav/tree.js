@@ -11,6 +11,12 @@
 window.NAV_TREE = [
   { title: "Стартова сторінка", path: "index.html" },
   {
+    branch: "Ресерч",
+    pages: [
+      { title: "Research · зведення", path: "research/research.html" }
+    ]
+  },
+  {
     branch: "Дослідження",
     pages: [
       { title: "03 · Конкуренти", path: "research/notes/03-competitors.html" },

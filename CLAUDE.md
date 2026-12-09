@@ -2,6 +2,8 @@
 
 Репо: https://github.com/allagrinina88/ahead · Сайт: https://allagrinina88.github.io/ahead/
 
+Висновки ресерчу — у [research/research.md](research/research.md).
+
 > Головне джерело контексту проєкту для AI-агентів. Усе нижче затверджено користувачем. Якщо чогось тут немає — не вигадуй, а запитай.
 
 ## 1. Огляд
